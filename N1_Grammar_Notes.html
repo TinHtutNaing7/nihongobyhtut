@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>耳から覚える N1 文法 • Grouped Study Notes (1–120)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans JP, Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Inter', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { font-family: 'Inter', 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Header & Filter Controls -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Row 1: Brand + Mode Switcher + Progress + Theme -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-md shrink-0">
+            N1
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight font-jp">
+              耳から覚える N1 文法
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 ml-1">Unit 01–09</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-mm">
+              တူရာအဓိပ္ပါယ်အုပ်စု (၁၄) ခု • စုစုပေါင်း <span id="totalCountBadge" class="font-semibold text-slate-700 dark:text-slate-200">129</span> ခု
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Mode Toggle: Grouped vs Step-by-Step -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnModeGroup" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
+              <span>အုပ်စုလိုက်</span>
+            </button>
+            <button id="btnModeSingle" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+              <span>တစ်ခုချင်း</span>
+            </button>
+          </div>
+
+          <!-- Mastered Progress Pill -->
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300" title="မှတ်မိပြီးသော အရေအတွက်">
+            <span>✓</span>
+            <span id="masteredCount">0</span>/<span id="masteredTotal">129</span>
+          </div>
+
+          <!-- Dark Mode Button -->
+          <button id="btnTheme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle Theme">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Search + Unit/Status/Compact Controls -->
+      <div class="mt-2.5 flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="searchInput" type="text" placeholder="ရှာရန်... (ဥပမာ: 限り, 42, မလိုဘူး, 書き言葉)" class="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-400 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all" />
+          <button id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select id="unitFilter" class="px-2.5 py-1.5 text-xs font-medium rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-400">
+            <option value="all">Unit အားလုံး</option>
+            <option value="U01">Unit 01 (1–13)</option>
+            <option value="U02">Unit 02 (14–26)</option>
+            <option value="U03">Unit 03 (27–39)</option>
+            <option value="U04">Unit 04 (40–52)</option>
+            <option value="U05">Unit 05 (53–64)</option>
+            <option value="U06">Unit 06 (65–77)</option>
+            <option value="U07">Unit 07 (78–91)</option>
+            <option value="U08">Unit 08 (92–108)</option>
+            <option value="U09">Unit 09 (109–120)</option>
+          </select>
+
+          <select id="statusFilter" class="px-2.5 py-1.5 text-xs font-medium rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-400">
+            <option value="all">အားလုံး</option>
+            <option value="unmastered">မမှတ်မိသေး</option>
+            <option value="mastered">မှတ်မိပြီး ✓</option>
+          </select>
+
+          <button id="btnCompactToggle" class="px-2.5 py-1.5 text-xs font-medium rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5" title="ဥပမာဝါကျများ ဖွင့်/ပိတ်">
+            <span id="compactDot" class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            <span id="compactLabel">ဥပမာပြ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 3: Color-Coded Meaning Group Filter Pills -->
+      <div id="groupPills" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Area -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Status Summary Bar -->
+    <div class="flex items-center justify-between mb-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        ပြသနေသည်: <span id="showingCount" class="font-bold text-slate-800 dark:text-slate-100">0</span> ခု
+        <span id="activeFilterLabel" class="ml-1 text-indigo-600 dark:text-indigo-400 font-medium"></span>
+      </div>
+      <button id="btnResetFilters" class="hidden text-rose-500 hover:text-rose-600 font-semibold underline underline-offset-2">
+        Filter ဖြုတ်ရန်
+      </button>
+    </div>
+
+    <!-- GROUPED VIEW -->
+    <section id="groupViewContainer" class="space-y-6">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- STEP-BY-STEP SINGLE CARD VIEW -->
+    <section id="singleViewContainer" class="hidden max-w-2xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="singleCounter" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">1 / 129</span>
+          <button id="btnQuizToggle" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            🧠 အဓိပ္ပါယ်ဖုံး (Quiz)
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-400 hidden sm:block">← / → ခလုတ် သို့မဟုတ် Swipe ဖြင့် ရွှေ့နိုင်သည်</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+        <div id="singleProgressBar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 1%"></div>
+      </div>
+
+      <!-- Single Card Slot -->
+      <div id="singleCardSlot" class="touch-pan-y"></div>
+
+      <!-- Prev / Shuffle / Next Controls -->
+      <div class="mt-4 flex items-center justify-between gap-2.5">
+        <button id="btnPrevCard" class="flex-1 py-3 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] transition-all font-semibold text-sm flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>အရှေ့</span>
+        </button>
+        <button id="btnShuffleCard" class="py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.98] transition-all font-semibold text-sm" title="ကျပန်းရွေးရန်">
+          🎲
+        </button>
+        <button id="btnNextCard" class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all font-semibold text-sm flex items-center justify-center gap-1.5">
+          <span>နောက်တစ်ခု</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Same-Group Quick Siblings Bar -->
+      <div id="siblingBar" class="mt-5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <div class="text-4xl mb-2">🔍</div>
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">ကိုက်ညီသော သဒ္ဒါမတွေ့ပါ</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ရှာဖွေစာသား သို့မဟုတ် Filter ကို ပြန်ပြင်ကြည့်ပါ</p>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Explicit Tailwind color map for the 14 Meaning Groups
+     */
+    const COLOR_STYLES = {
+      rose:    { pillActive: 'bg-rose-600 text-white border-rose-600',       pillIdle: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60',       headerBg: 'bg-rose-500/10 border-l-4 border-rose-500',       badge: 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300',       accent: 'border-t-rose-500',    dot: 'bg-rose-500' },
+      indigo:  { pillActive: 'bg-indigo-600 text-white border-indigo-600',   pillIdle: 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800/60', headerBg: 'bg-indigo-500/10 border-l-4 border-indigo-500',   badge: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300', accent: 'border-t-indigo-500',  dot: 'bg-indigo-500' },
+      orange:  { pillActive: 'bg-orange-600 text-white border-orange-600',   pillIdle: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-800/60', headerBg: 'bg-orange-500/10 border-l-4 border-orange-500',   badge: 'bg-orange-100 text-orange-700 dark:bg-orange-900/60 dark:text-orange-300', accent: 'border-t-orange-500',  dot: 'bg-orange-500' },
+      teal:    { pillActive: 'bg-teal-600 text-white border-teal-600',       pillIdle: 'bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/60',       headerBg: 'bg-teal-500/10 border-l-4 border-teal-500',       badge: 'bg-teal-100 text-teal-700 dark:bg-teal-900/60 dark:text-teal-300',       accent: 'border-t-teal-500',    dot: 'bg-teal-500' },
+      red:     { pillActive: 'bg-red-600 text-white border-red-600',         pillIdle: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800/60',             headerBg: 'bg-red-500/10 border-l-4 border-red-500',         badge: 'bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300',           accent: 'border-t-red-500',     dot: 'bg-red-500' },
+      amber:   { pillActive: 'bg-amber-600 text-white border-amber-600',     pillIdle: 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',     headerBg: 'bg-amber-500/10 border-l-4 border-amber-500',     badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',   accent: 'border-t-amber-500',   dot: 'bg-amber-500' },
+      sky:     { pillActive: 'bg-sky-600 text-white border-sky-600',         pillIdle: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60',             headerBg: 'bg-sky-500/10 border-l-4 border-sky-500',         badge: 'bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300',           accent: 'border-t-sky-500',     dot: 'bg-sky-500' },
+      emerald: { pillActive: 'bg-emerald-600 text-white border-emerald-600', pillIdle: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60', headerBg: 'bg-emerald-500/10 border-l-4 border-emerald-500', badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300', accent: 'border-t-emerald-500', dot: 'bg-emerald-500' },
+      violet:  { pillActive: 'bg-violet-600 text-white border-violet-600',   pillIdle: 'bg-violet-50 text-violet-700 border-violet-200 hover:bg-violet-100 dark:bg-violet-950/40 dark:text-violet-300 dark:border-violet-800/60', headerBg: 'bg-violet-500/10 border-l-4 border-violet-500',   badge: 'bg-violet-100 text-violet-700 dark:bg-violet-900/60 dark:text-violet-300', accent: 'border-t-violet-500',  dot: 'bg-violet-500' },
+      pink:    { pillActive: 'bg-pink-600 text-white border-pink-600',       pillIdle: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100 dark:bg-pink-950/40 dark:text-pink-300 dark:border-pink-800/60',       headerBg: 'bg-pink-500/10 border-l-4 border-pink-500',       badge: 'bg-pink-100 text-pink-700 dark:bg-pink-900/60 dark:text-pink-300',       accent: 'border-t-pink-500',    dot: 'bg-pink-500' },
+      cyan:    { pillActive: 'bg-cyan-600 text-white border-cyan-600',       pillIdle: 'bg-cyan-50 text-cyan-700 border-cyan-200 hover:bg-cyan-100 dark:bg-cyan-950/40 dark:text-cyan-300 dark:border-cyan-800/60',       headerBg: 'bg-cyan-500/10 border-l-4 border-cyan-500',       badge: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/60 dark:text-cyan-300',       accent: 'border-t-cyan-500',    dot: 'bg-cyan-500' },
+      slate:   { pillActive: 'bg-slate-700 text-white border-slate-700',     pillIdle: 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',     headerBg: 'bg-slate-500/15 border-l-4 border-slate-500',     badge: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',      accent: 'border-t-slate-500',   dot: 'bg-slate-500' },
+      lime:    { pillActive: 'bg-lime-600 text-white border-lime-600',       pillIdle: 'bg-lime-50 text-lime-800 border-lime-200 hover:bg-lime-100 dark:bg-lime-950/40 dark:text-lime-300 dark:border-lime-800/60',       headerBg: 'bg-lime-500/10 border-l-4 border-lime-500',       badge: 'bg-lime-100 text-lime-800 dark:bg-lime-900/60 dark:text-lime-300',       accent: 'border-t-lime-500',    dot: 'bg-lime-500' },
+      fuchsia: { pillActive: 'bg-fuchsia-600 text-white border-fuchsia-600', pillIdle: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 hover:bg-fuchsia-100 dark:bg-fuchsia-950/40 dark:text-fuchsia-300 dark:border-fuchsia-800/60', headerBg: 'bg-fuchsia-500/10 border-l-4 border-fuchsia-500', badge: 'bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-900/60 dark:text-fuchsia-300', accent: 'border-t-fuchsia-500', dot: 'bg-fuchsia-500' }
+    };
+
+    /**
+     * 14 Meaning-based Grammar Groups with quick comparison tips
+     */
+    const GROUPS = [
+      { id: 'extreme',      jp: '極端・強い感情',       mm: 'အလွန်အမင်း・ခံစားချက်ပြင်းထန်', color: 'rose',    tip: '限りだ=ခံစားချက်形容詞 / 極まる=ナ形(-) / の至り・極み=名詞(တရားဝင်) / といったらない・のなんの・ときたら=စကားပြော / を禁じ得ない=မထိန်းနိုင်' },
+      { id: 'concession',   jp: '逆接・譲歩・無関係',   mm: 'ဘယ်လောက်ပဲ ~ပေမယ့်・မခွဲခြားဘဲ', color: 'indigo',  tip: 'とはいえ=ဆိုပေမယ့် / といえども・であれ=စာရေး / ものを=နှမြော・မကျေနပ် / うが・うと=意志形 / いかんによらず=မဆိုင် / と思いきや=ထင်တာနဲ့လွဲ' },
+      { id: 'ignore',       jp: '無視・不顧',           mm: '~ကို ဂရုမစိုက်ဘဲ・လျစ်လျူရှု',   color: 'orange',  tip: 'をものともせずに=အခက်အခဲ/ဒဏ်ရာကို မမှုဘဲ (ချီးကျူး +) vs をよそに=သူများစိတ်ပူမှု/ကန့်ကွက်မှုကို လျစ်လျူရှု (ဝေဖန် -)' },
+      { id: 'noneed',       jp: '不必要・過小評価',     mm: '~လုပ်စရာ မလိုဘူး',              color: 'teal',    tip: 'には及ばない=ယဉ်ကျေးစွာငြင်း(လာ/စိတ်ပူစရာမလို) / までもない=လွယ်လို့မလို / にはあたらない=အံ့ဩ/အပြစ်တင်စရာမလို' },
+      { id: 'must',         jp: '強制・禁止・必須',     mm: 'မလွဲမရှောင်သာ・တားမြစ်・မရှိမဖြစ်', color: 'red',    tip: 'べからず=မလုပ်ရ(စာရေး) / ずにはすまない=တာဝန် / ずにはおかない=မဖြစ်မနေ / なしに・ことなしに・なくして=~မရှိဘဲ ↔ あっての=~ရှိလို့သာ' },
+      { id: 'only',         jp: '限定・唯一・～ばかり', mm: '~မှသာ・~ရုံသာ・~ချည်းပဲ',        color: 'amber',   tip: 'ならでは=ထူးခြားချက် / をおいて…ない=~မှလွဲရင်မရှိ / 放題・だけ=လုပ်ချင်သလောက် / ずくめ=~ချည်းပဲ vs まみれ=အညစ်အကြေးပေကျံ' },
+      { id: 'compare',      jp: '累加・並列・比較',     mm: '~တင်မကဘဲ・နှိုင်းယှဉ်・ရွေးချယ်', color: 'sky',     tip: 'すら=~တောင် / はおろか=Aတင်မကBပါ / にひきかえ=ဆန့်ကျင်ဘက် / にもまして=ထက်ပိုပြီး / なり…なり=ဥပမာရွေး / といったところだ=~လောက်ပဲ' },
+      { id: 'simultaneous', jp: '同時・並行・反復',     mm: '~လုပ်ရင်း・~လိုက်~လိုက်・~တိုင်း', color: 'emerald', tip: 'ながらに=အခြေအနေအတိုင်း / つつ=လုပ်ရင်း(စာရေး) / かたわら=အဓိကအလုပ်တွဲ / がてら=နေ့စဉ် / かたがた=တရားဝင် / そばから=လုပ်တာနဲ့ချက်ချင်း' },
+      { id: 'worth',        jp: '価値・立場・基準・当然', mm: 'ထိုက်တန်မှု・ရပ်တည်ချက်・သဘာဝကျ', color: 'violet',  tip: 'にたえる・に足る=တန်ဖိုးရှိ / にかかわる=အရေးကြီးသက်ရောက် / に即して=~အတိုင်း / なりに=ထိုက်တန်သလို / たる↔あるまじき / しかるべき' },
+      { id: 'appearance',   jp: '比喩・様子・傾向',     mm: '~လိုမျိုး・ဟန်ပန်・အလေ့အထ',     color: 'pink',    tip: 'ごとく=~ကဲ့သို့(စာရေး) / んばかり=~တော့မယ့်အလား / とばかりに=အဲဒီဟန်ပန်နဲ့ / めく=~ဆန်လာ / ぶる=ဟန်ဆောင်(-) / きらいがある=မကောင်းအကျင့်' },
+      { id: 'reason',       jp: '原因・口実・目的',     mm: 'အကြောင်းရင်း・အကြောင်းပြ・ရည်ရွယ်ချက်', color: 'cyan', tip: 'ばこそ=~ဖြစ်လို့သာ / ゆえに=~ကြောင့်(စာရေး) / とあって=အထူးအခြေအနေမို့ / てまえ=မျက်နှာအတွက် / をいいことに・にかこつけて / べく=~ရန်' },
+      { id: 'result',       jp: '結果・結末・限界',     mm: 'ရလဒ်ဆိုး・အဆုံးသတ်・အကန့်အသတ်', color: 'slate',   tip: 'しまつだ・はめになる=အဖြစ်ဆိုးရောက် / ずじまい=မလုပ်ဘဲပြီး / ばそれまで・が最後=တစ်ခါဖြစ်ရင်ပြီးပြီ / に至る・を限りに・をもって=အဆုံးသတ်' },
+      { id: 'time',         jp: '時間・直後・変化・条件', mm: 'ချက်ချင်း・အစပြုချိန်・ပြောင်းလဲမှု', color: 'lime',   tip: 'や否や・なり・が早いか=~တာနဲ့ချက်ချင်း / てからというもの=~ပြီးကတည်းက / つつある=ပြောင်းလဲနေ / を皮切りに / たて / 拍子に / いかんで' },
+      { id: 'assertion',    jp: '可能・不可能・強い断定', mm: 'ဖြစ်နိုင်/မဖြစ်နိုင်・အခိုင်အမာ', color: 'fuchsia', tip: 'ないものでもない=ဖြစ်နိုင်ခြေနည်းနည်းရှိ / にかたくない=~ဖို့မခက် / べくもない=မဖြစ်နိုင် / は否めない=ငြင်းမရ / 以外のなにものでもない・過言ではない' }
+    ];
+
+    /**
+     * Complete Dataset: All 129 Grammar Points (Unit 01 #1 to Unit 09 #120-X)
+     * Keys: n=number, u=unit, g=group, p=pattern, mj=meaningJP, mm=meaningMM, c=connection, nt=note, ex=[[jp,mm],...]
+     */
+    const GRAMMAR_DATA = [
+      // =======================================================================
+      // 1. EXTREME / STRONG EMOTION (16 items)
+      // =======================================================================
+      { n:'11', u:'U01', g:'extreme', p:'～ときたら', mj:'～は→(－)評価（話し言葉）', mm:'~ကတော့ (မကောင်းသော အကဲဖြတ်ချက်・စကားပြော)', c:'名詞', nt:'စိတ်ကုန်ခြင်း/မကျေနပ်ခြင်းကို ဖော်ပြသည်။ စကားပြောတွင် 「～ったら」ဟုလည်း သုံးသည်။', ex:[['「吉田さんときたら、遅刻はするし欠席は多いし、困ったものだ」','“မစ္စတာ ယိုရှီဒါကတော့ နောက်ကျတယ်၊ ပျက်ကွက်တာလည်း များတယ်၊ ဒုက္ခပဲ။”'],['「今度のボーナスときたら、あまりにも少なくて話にもならない」','“ဒီတစ်ခါ ဘိုနပ်စ်ကတော့ အရမ်းနည်းလို့ ပြောစရာတောင် မရှိဘူး။”']] },
+      { n:'12', u:'U01', g:'extreme', p:'～といったらない', mj:'とても～だ（驚き・喜び・非難の強調）', mm:'အလွန်ပင် ~ဖြစ်သည် (ပြောမနာပါဘူး)', c:'名詞 ／【イ形・ナ形】辞書形', nt:'「～のなんの」(#95) နှင့် ဆင်တူ။ စကားပြောတွင် 「～ったらありゃしない」ဟုလည်း သုံးသည်။', ex:[['息子の部屋の乱雑さといったらない。足の踏み場もないほどだ。','သားအခန်း ရှုပ်ပွနေတာကတော့ ပြောမနာပါဘူး။ ခြေချစရာတောင် မရှိဘူး။'],['その年は一人ぼっちのクリスマスだった。寂しいといったらなかった。','အဲဒီနှစ်က တစ်ယောက်တည်း ခရစ္စမတ်ပဲ။ အထီးကျန်လိုက်တာ မပြောပါနဲ့တော့။']] },
+      { n:'28', u:'U03', g:'extreme', p:'～限り（かぎり）だ', mj:'非常に～だ（感情）', mm:'အလွန် ~ပါပဲ၊ ~လွန်းလှတယ်', c:'感情の【イ形・ナ形】名詞修飾形', nt:'うらやましい・残念な・心細い・恥ずかしい စသည့် ခံစားချက်ဝိသေသနနှင့်သာ တွဲသုံး။', ex:[['あんなに短期間に成功するなんて、うらやましい限りだ。','အဲဒီလောက် အချိန်တိုအတွင်း အောင်မြင်တာ အရမ်းအားကျစရာပဲ။'],['この計画を中止しなければならないとは残念な限りだ。','ဒီစီမံကိန်း ရပ်ဆိုင်းရမယ်ဆိုတာ အလွန်စိတ်မကောင်းစရာပါ။']] },
+      { n:'29', u:'U03', g:'extreme', p:'～ものがある', mj:'～と感じられる、～の部分が認められる', mm:'~ဆိုတဲ့ ခံစားချက်・အရည်အသွေး (အချက်) ရှိတယ်', c:'【イ形・ナ形】名詞修飾形（＋驚くべき）', nt:'တိုက်ရိုက်မပြောဘဲ နက်ရှိုင်းစွာ ခံစားရကြောင်း/ထူးခြားချက်ရှိကြောင်း ဖော်ပြသည်။', ex:[['誕生日を一人で祝うなんて、寂しいものがある。','မွေးနေ့ကို တစ်ယောက်တည်း ဆင်နွှဲရတာ အထီးကျန်တဲ့ ခံစားချက် ရှိတယ်။'],['彼のその発想には斬新なものがある。','သူ့အတွေးအခေါ်မှာ အသစ်အဆန်း ထူးခြားတဲ့ အချက် ရှိတယ်။']] },
+      { n:'55', u:'U05', g:'extreme', p:'～にもほどがある', mj:'許される限度を超えている', mm:'~မှာလည်း အတိုင်းအတာရှိသင့်တယ်・~လွန်ကဲလွန်းတယ်', c:'名詞 ／【動・イ形・ナ形】辞書形', nt:'いたずら・怠ける・ずうずうしい・冗談 စသည့် မကောင်း/လွန်ကဲသော လုပ်ရပ်ကို ဝေဖန်သည်။', ex:[['こんな落書きをするなんて、いたずらにもほどがある。','ဒီလို နံရံပေါ်ရေးခြစ်တာ ဆော့တာလည်း အတိုင်းအတာ ရှိသင့်တယ်။'],['こんなに仕事をためるなんて、怠けるにもほどがある。','ဒီလောက် အလုပ်တွေစုပုံထားတာ ပျင်းတာလည်း အတိုင်းအတာ ရှိသင့်တယ်။']] },
+      { n:'61', u:'U05', g:'extreme', p:'～にたえない（堪えない）', mj:'①ひどくて我慢できない ②強く感じる', mm:'①ဆိုးလွန်းလို့ ~လို့မခံနိုင် ②ပြင်းပြင်းထန်ထန် ခံစားရ (မထိန်းနိုင်)', c:'①動辞書形・名詞（聞く・見る・読む） ②感情の名詞（感謝・悲しみ）', nt:'① 聞く/見る/読むにたえない ② 感謝/遺憾/同情にたえない (တရားဝင်)။', ex:[['彼女の弾くバイオリンの音は聞くにたえないほどだった。','သူမတီးတဲ့ ဗိုင်အိုလင်သံက နားထောင်လို့ မခံနိုင်လောက်အောင် ဆိုးခဲ့တယ်။'],['今までの家族の苦労を思うと、感謝にたえません。','မိသားစုရဲ့ ပင်ပန်းဆင်းရဲမှုကို စဉ်းစားလိုက်ရင် ကျေးဇူးတင်စိတ်ကို မထိန်းနိုင်ပါဘူး။']] },
+      { n:'73', u:'U06', g:'extreme', p:'～極まる（きわまる）／～極まりない', mj:'非常に～だ（多くは(－)評価）', mm:'အလွန် ~ဖြစ်သည် (အများအားဖြင့် အနုတ်လက္ခဏာ)', c:'ナ形容詞の辞書形（不注意・失礼・危険・丁重）', nt:'ナ形容詞 နှင့်သာ တွဲသုံး။ 動詞: 「繁栄/多忙/困難を極める」= အထွတ်အထိပ်ရောက်။', ex:[['入試の日を間違えるなんて不注意極まる（／極まりない）。','ဝင်ခွင့်စာမေးပွဲရက်မှားတာ အလွန်ပဲ ဂရုမစိုက်မှုကြီးလွန်းတယ်။'],['紛争地域へ旅行するなんて危険極まりない。絶対やめるべきだ。','ပဋိပက္ခဒေသကို ခရီးသွားတာ အလွန်အန္တရာယ်များတယ်။ လုံးဝ မလုပ်သင့်ဘူး။']] },
+      { n:'93', u:'U08', g:'extreme', p:'～ても～きれない', mj:'動詞の意味の強調（否定的表現）', mm:'ဘယ်လောက်ပဲ ~ပေမယ့် မကုန်နိုင်ဘူး', c:'動詞テ形＋ても＋同じ動詞マス形＋きれない', nt:'悔やんでも悔やみきれない / 憎んでも憎みきれない / 死んでも死にきれない / 謝っても謝りきれない။', ex:[['あの時のミスは悔やんでも悔やみきれない。','အဲဒီအချိန်က အမှားကို ဘယ်လောက်ပဲ နောင်တရရ မကုန်နိုင်ဘူး။'],['この汚名を晴らすまでは、死んでも死にきれない。','ဒီအသရေဖျက်ခံရမှုကို မဖြေရှင်းမချင်း သေသော်လည်း မျက်စိမှိတ်လို့ မရဘူး။']] },
+      { n:'95', u:'U08', g:'extreme', p:'～の～ないの／～のなんの', mj:'とても～だ（話し言葉）', mm:'အလွန် ~လိုက်တာ မပြောပါနဲ့ (စကားပြော)', c:'【イ形・動詞】辞書形・タ形＋の＋ナイ形＋の ／ なんの', nt:'အံ့ဩစရာ/လွန်ကဲသော အခြေအနေကို စကားပြောဖြင့် အားပါးတရ အလေးပေးပြောသည်။', ex:[['「彼女の部屋ときたら汚いのなんのって、女の子の部屋とは思えないよ」','“သူမအခန်းဆိုရင် ညစ်ပတ်လိုက်တာ မပြောပါနဲ့၊ မိန်းကလေးအခန်းလို့ မထင်ရဘူး။”'],['「いやあ、あの時は驚いたの何の、腰を抜かしそうだったよ」','“အမယ်၊ အဲဒီတုန်းက အံ့ဩလိုက်တာ မပြောပါနဲ့၊ ခါးတောင်မလိုက်တော့မတတ်ပဲ။”']] },
+      { n:'96', u:'U08', g:'extreme', p:'～てやまない', mj:'強く～する（改まった表現）', mm:'ပြင်းပြင်းထန်ထန် ~နေပါတယ် (မပြတ်・တရားဝင်)', c:'感情の動詞テ形（期待・愛する・敬愛・願う・祈る）', nt:'တရားဝင်မိန့်ခွန်း/စာတွင် ရင်ထဲမှ ပြင်းပြစွာ ဆန္ဒပြု/လေးစားကြောင်း ဖော်ပြသည်။', ex:[['皆さんのこれからのご活躍を期待してやみません。','အားလုံးရဲ့ ဆက်လက်ထူးချွန်မှုကို အမြဲမျှော်လင့်နေပါတယ်။'],['彼女は別れてなお、彼を愛してやまなかった。','သူမက ကွဲကွာပြီးတောင် သူ့ကို ချစ်တုန်းပဲ ဖြစ်ခဲ့တယ်။']] },
+      { n:'100', u:'U08', g:'extreme', p:'～を禁じ得ない（きんじえない）', mj:'～の感情を抑えられない（書き言葉）', mm:'~ရဲ့ စိတ်ခံစားချက်ကို ထိန်းမနိုင်ဘူး (စာရေး)', c:'感情を表す名詞（同情・怒り・涙・笑い）', nt:'「～にたえない」(#61-②) နှင့် နီးစပ်ပြီး စိတ်ခံစားမှု အလိုလိုပေါ်လာ၍ မထိန်းနိုင်ကြောင်း ပြသည်။', ex:[['被害者の方々には同情を禁じ得ない。','ဒုက္ခသည်တွေကို သနားကြင်နာမှု ထိန်းမနိုင်ပါဘူး။'],['彼女の悲惨な話を聞いて、私たちは涙を禁じ得なかった。','သူမရဲ့ ဆင်းရဲဒုက္ခဇာတ်လမ်းကို ကြားပြီး ကျွန်တော်တို့ မျက်ရည်မထိန်းနိုင်ခဲ့ဘူး။']] },
+      { n:'104', u:'U08', g:'extreme', p:'～だに', mj:'ただ～するだけでも', mm:'~တွေးကြည့်ရုံ・~လုပ်ရုံမျှနဲ့တောင်', c:'動詞の辞書形（考える・思い出す・想像する・口にする）', nt:'「考えるだに恐ろしい」「思い出すだに恥ずかしい」စသည့် စကားတွဲများဖြင့် အသုံးများ။', ex:[['親が子どもを虐待するなんて、考えるだに恐ろしい。','မိဘက ကလေးကို ညှဉ်းပန်းနှိပ်စက်တာ စဉ်းစားရုံနဲ့တောင် ကြောက်စရာကောင်းတယ်။'],['お見合いの時の大失敗は、思い出すだに恥ずかしい。','မိတ်ဆက်တွေ့ဆုံပွဲတုန်းက အမှားကြီးကို သတိရရုံနဲ့တောင် ရှက်စရာကောင်းတယ်။']] },
+      { n:'107', u:'U08', g:'extreme', p:'～の至り（いたり）', mj:'最高に～だ（改まった表現）', mm:'အလွန်အမင်း ~ပါတယ် (တရားဝင်စကား)', c:'名詞（光栄・感謝・恐縮・赤面・若気）', nt:'နှုတ်ခွန်းဆက်/ကျေးဇူးတင်စကားများတွင် သုံးသည်။ 「若気の至り」= လူငယ်ပီပီ ပေါ့ဆမှု။', ex:[['「先生にほめていただいて、光栄の至りです」','“ဆရာ ချီးမွမ်းပေးလို့ ဂုဏ်ယူလွန်းပါတယ်။”'],['こんなミスをしてしまうとは、まったく赤面の至りだ。','ဒီလိုအမှားမျိုး လုပ်မိတာ တကယ့်ကို မျက်နှာနီလောက်အောင် ရှက်စရာပဲ။']] },
+      { n:'108', u:'U08', g:'extreme', p:'～の極み（きわみ）', mj:'最高に～だ（改まった表現）', mm:'~အထွတ်အထိပ်・အလွန်အမင်း (တရားဝင်)', c:'名詞（光栄・感動・喜び・贅沢・不孝）', nt:'「～の至り」နှင့် ဆင်တူသော်လည်း 「贅沢の極み」「不孝の極み」ကဲ့သို့ ကျယ်ပြန့်စွာ သုံးနိုင်သည်။', ex:[['「芥川賞をいただけるとは、光栄の極みです」','“အကူတာဂါဝါဆု ရတယ်ဆိုတာ အလွန်ဂုဏ်ယူပါတယ်။”'],['苦労の末チョモランマに登頂できたときは、感動の極みだった。','ခက်ခဲမှုတွေကျော်လွှားပြီး ဧဝရက်တောင်ထိပ် တက်နိုင်တဲ့အခါ စိတ်လှုပ်ရှားမှု အထွတ်အထိပ် ဖြစ်ခဲ့တယ်။']] },
+      { n:'120-II', u:'U09', g:'extreme', p:'～もってのほかだ', mj:'～なんてとんでもない（話し言葉）', mm:'~ဆိုတာ လုံးဝမဖြစ်သင့်ဘူး・လွန်လွန်းတယ်', c:'～とは ／ ～なんて＋もってのほかだ', nt:'လက်မခံနိုင်လောက်အောင် ဆိုးရွား/မသင့်တော်သော လုပ်ရပ်ကို ပြင်းပြင်းထန်ထန် ဝေဖန်သည်။', ex:[['「親からの仕送りを遊びに使ってしまうなんて、もってのほかだ」','“မိဘပို့ပေးတဲ့ငွေကို ပျော်ပါးမှုမှာ သုံးပစ်တာ လုံးဝမဖြစ်သင့်ဘူး။”'],['「あんなやつに謝るなんて、もってのほかだわ」','“အဲဒီလိုလူကို တောင်းပန်ရမယ်ဆိုတာ လုံးဝမဖြစ်နိုင်ဘူး။”']] },
+      { n:'120-III', u:'U09', g:'extreme', p:'～ことこの上ない', mj:'大変～だ（これ以上ないほど）', mm:'အလွန်အမင်း ~ဖြစ်သည် (ဒီထက်ပိုစရာမရှိ)', c:'感情・感覚の【動・イ形】辞書形 ／ ナ形＋な', nt:'「この上なく＋形容詞」ပုံစံဖြင့်လည်း သုံးနိုင်သည်။ (+) နှင့် (-) နှစ်မျိုးလုံးရ။', ex:[['あの厳しい部長との出張は、疲れることこの上ない。','တင်းကျပ်တဲ့ ဌာနမှူးနဲ့ အလုပ်ခရီးထွက်ရတာ အလွန်ပင်ပန်းတယ်။'],['北海道でのホームステイはたった1週間だったが、楽しいことこの上なかった。','ဟော့ကိုင်ဒိုမှာ တစ်ပတ်ပဲနေခဲ့ရပေမယ့် အလွန်ပျော်စရာကောင်းခဲ့တယ်။']] },
+
+      // =======================================================================
+      // 2. CONCESSION / REGARDLESS (15 items)
+      // =======================================================================
+      { n:'14', u:'U02', g:'concession', p:'～ものを', mj:'～のに（残念・不満・非難）', mm:'~ပေမယ့်・~မှာကို (နှမြော・မကျေနပ်・ဝေဖန်)', c:'【動詞・イ形・ナ形】名詞修飾形', nt:'「～ば…ものを」ပုံစံဖြင့် လက်တွေ့နှင့်ဆန့်ကျင်၍ နှမြော/မကျေနပ်ကြောင်း ဖော်ပြလေ့ရှိသည်။', ex:[['もう少しがんばれば合格できたものを。','နည်းနည်းပိုကြိုးစားရင် အောင်နိုင်ခဲ့တာကို။'],['知っているなら教えてくれればいいものを、彼はわざと黙っていた。','သိရင် ပြောပြရင်ကောင်းမှာကို၊ သူက တမင်တိတ်နေခဲ့တယ်။']] },
+      { n:'25', u:'U02', g:'concession', p:'～とはいえ', mj:'①～だとはいっても ②それにしても', mm:'①~ဖြစ်သည်ဆိုသော်လည်း ②ဒါပေမယ့်', c:'名詞 ／ 普通体（※ナ形現在の「だ」省略可）', nt:'ရှေ့ကအချက်ကို အသိအမှတ်ပြုသော်လည်း လက်တွေ့မှာ မတူကြောင်း ပြသည်။ ဝါကျအစတွင် 「とはいえ、…」ဟုလည်း သုံး။', ex:[['9月とはいえ、まだ暑い日が続いている。','စက်တင်ဘာလဆိုပေမယ့် ပူတဲ့နေ့တွေ ဆက်ရှိနေတုန်းပဲ။'],['台風は通過したとはいえ、まだ海上の波は高い。','မုန်တိုင်းဖြတ်သွားပြီဆိုပေမယ့် ပင်လယ်ပြင်က လှိုင်းတွေ မြင့်နေတုန်းပဲ။']] },
+      { n:'31', u:'U03', g:'concession', p:'～であれ ／ ～であれ…であれ', mj:'～でも、どちらの場合でも', mm:'~ပဲဖြစ်ဖြစ်・~ဖြစ်ဖြစ် ~ဖြစ်ဖြစ်', c:'名詞 ／ ナ形辞書形 ／ 疑問詞', nt:'「たとえ・いかに」နှင့် တွဲသုံးများ။ ဆန့်ကျင်ဘက်၂ခု: 「出席であれ欠席であれ」။', ex:[['たとえ社長であれ、会社の金を自由にはできない。','ဥက္ကဋ္ဌဖြစ်စေကာမူ ကုမ္ပဏီငွေကို လွတ်လွတ်လပ်လပ် သုံးလို့ မရဘူး။'],['大人であれ子どもであれ、それぞれに悩みはあるものだ。','လူကြီးဖြစ်ဖြစ် ကလေးဖြစ်ဖြစ် စိတ်ပူပန်စရာ ရှိတတ်တာပဲ။']] },
+      { n:'34', u:'U03', g:'concession', p:'～といえども', mj:'たとえ～であっても（書き言葉）', mm:'~ဖြစ်စေကာမူ・~ပင်ဖြစ်စေ (စာရေး)', c:'名詞 ／ 普通体（※ナ形現在の「だ」省略可）', nt:'「～であれ」ထက် 動詞/形容詞 လည်း တွဲနိုင်ပြီး စာရေးဘာသာတွင် သုံးသည်။', ex:[['未成年といえども犯した罪は償うべきだ。','အရွယ်မရောက်သေးသူ ဖြစ်စေကာမူ ကျူးလွန်ခဲ့တဲ့အပြစ်ကို လျော်ကြေးပေးသင့်တယ်။'],['今は1時間といえども無駄にはできない。','အခုအချိန်မှာ တစ်နာရီပဲဖြစ်ဖြစ် အလကား မဖြုန်းနိုင်ဘူး။']] },
+      { n:'35', u:'U03', g:'concession', p:'～ならまだしも', mj:'～ならまだいいが、ほかの場合はだめだ', mm:'~ဆိုရင်တော့ ရပါသေးတယ် (ဒါပေမယ့် ခုကမဖြစ်ဘူး)', c:'名詞 ／ 普通体（※ナ形現在に「だ」不要）', nt:'A ဆိုရင် ခွင့်လွှတ်/လက်ခံနိုင်သေးသော်လည်း B ကတော့ လုံးဝမဖြစ်နိုင်ဟု ဝေဖန်သည်။', ex:[['「小学生ならまだしも、中学生にもなってまだこんなことがわからないなんて」','“မူလတန်းဆိုရင် ရပါသေးတယ်၊ အလယ်တန်းတောင်ဖြစ်ပြီး ဒါတောင်မသိသေးဘူးဆိုတာ…”'],['黙っているだけならまだしも、一緒になって私の悪口を言うなんて許せない。','တိတ်တိတ်နေတာပဲဆို ရပါသေးတယ်၊ အတူပါပြီး မကောင်းပြောတာ ခွင့်မလွှတ်နိုင်ဘူး။']] },
+      { n:'39', u:'U03', g:'concession', p:'～と／にしたところで・～にしたって', mj:'～の場合でも、～の立場からしても（＝～にしても）', mm:'~ဖြစ်တဲ့အခြေအနေမှာတောင်・~ရဲ့ ရပ်တည်ချက်ကကြည့်ရင်တောင်', c:'名詞 ／ 普通体（※「にしたって」の前はナ形辞書形）', nt:'「～にしたって」သည် စကားပြောဆန်ပြီး 「～にしたって…にしたって」ဟု ၂ ခုတွဲသုံးနိုင်။', ex:[['経済大国日本にしたところで、援助できることは限られている。','စီးပွားရေးအင်အားကြီး ဂျပန်ဆိုရင်တောင် ကူညီနိုင်တာ ကန့်သတ်ချက်ရှိတယ်။'],['日本で働くにしたって勉強するにしたって、最低限の日本語が必要だ。','ဂျပန်မှာ အလုပ်လုပ်ဖြစ်ဖြစ် ကျောင်းတက်ဖြစ်ဖြစ် အနည်းဆုံး ဂျပန်စာလိုတယ်။']] },
+      { n:'40', u:'U04', g:'concession', p:'～と思いきや（おもいきや）', mj:'～と思ったが違って', mm:'~လို့ထင်ခဲ့ပေမယ့် တကယ်တော့ မဟုတ်ခဲ့ဘူး', c:'名詞 ／ 普通体（※ナ形現在の「だ」省略可）', nt:'ထင်ထားသည်နှင့် ဆန့်ကျင်ဘက်/မထင်မှတ်သော ရလဒ် ထွက်ပေါ်လာခြင်း။', ex:[['社長の家はさぞ立派だろうと思いきや、行ってみたら古くて小さい家だった。','ဥက္ကဋ္ဌအိမ် ခမ်းနားမှာပဲထင်ခဲ့ပေမယ့် သွားကြည့်တော့ ဟောင်းပြီးသေးတဲ့အိမ် ဖြစ်နေတယ်။'],['缶のデザインがかわいいからジュースかと思いきや、なんと酒だった。','ဗူးဒီဇိုင်း ချစ်စရာကောင်းလို့ ဖျော်ရည်ထင်ခဲ့ပေမယ့် မထင်ဘဲ အရက်ဖြစ်နေတယ်။']] },
+      { n:'45', u:'U04', g:'concession', p:'～ないまでも', mj:'～ほど高い程度ではなくても、少なくともこのくらいは', mm:'~မဖြစ်နိုင်ရင်တောင် (အနည်းဆုံး ဒီလောက်တော့)', c:'動詞のナイ形＋までも', nt:'အမြင့်ဆုံး A မရနိုင်ရင်တောင် အနည်းဆုံး B လောက်တော့ ရချင်/ဖြစ်နိုင်သည် (せめて と共起多)။', ex:[['メダルは取れないまでも、せめて決勝には残りたい。','ဆုတံဆိပ် မရနိုင်ရင်တောင် အနည်းဆုံး ဗိုလ်လုပွဲထိတော့ ရောက်ချင်တယ်။'],['日本人と同じようには話せないまでも、自分の意思ははっきり伝えたい。','ဂျပန်လို တပြေးတည်း မပြောနိုင်ရင်တောင် ကိုယ့်ဆန္ဒကို ရှင်းရှင်းလင်းလင်း ပြောပြချင်တယ်။']] },
+      { n:'56', u:'U05', g:'concession', p:'～(よ)うが／～(よ)うと', mj:'どんなに～でも…だ、どんな場合でも', mm:'ဘယ်လောက်ပဲ ~ပေမယ့်・ဘာပဲဖြစ်ဖြစ်', c:'動意志形 ／【名・ナ形】だろう・であろう ／ イ形かろう', nt:'「だれが・何時に・どれほど・いかに」စသည့် မေးခွန်းစကားလုံးများနှင့် တွဲသုံးများ။', ex:[['だれがなんと言おうと、私はあの人と結婚する！','ဘယ်သူ ဘာပဲပြောပြော ကျွန်တော် ဟိုသူနဲ့ လက်ထပ်မယ်!'],['どれほど反対されようと、新しい仕事を始めるつもりだ。','ဘယ်လောက်ပဲ ကန့်ကွက်ခံရခံရ အလုပ်သစ်စလုပ်မယ်လို့ စိတ်ကူးထားတယ်။']] },
+      { n:'57', u:'U05', g:'concession', p:'～(よ)うが～まいが ／ ～(よ)うが…(よ)うが', mj:'どちらの場合でも（反対の言葉2つ）', mm:'~ဖြစ်ဖြစ် ~မဖြစ်ဖြစ် (ဘယ်အခြေအနေမဆို)', c:'動意志形＋が/と＋動辞書形/マス形＋まいが/まいと', nt:'「来ようが来まいが」「高かろうが安かろうが」「男だろうと女だろうと」။', ex:[['彼に恋人がいようといまいと、私が彼を好きな気持ちに変わりはない。','သူ့မှာ ချစ်သူရှိရှိ မရှိရှိ ကျွန်တော် သူ့ကို ကြိုက်တဲ့စိတ် မပြောင်းလဲဘူး။'],['好きであろうと嫌いであろうと、与えられた仕事は責任を持ってやるべきだ。','ကြိုက်ကြိုက် မကြိုက်ကြိုက် ပေးထားတဲ့အလုပ်ကို တာဝန်ယူပြီး လုပ်သင့်တယ်။']] },
+      { n:'64', u:'U05', g:'concession', p:'～のいかんによらず／にかかわらず／を問わず', mj:'～に関係なく', mm:'~ဘာပဲဖြစ်ဖြစ်・~ကို မခွဲခြားဘဲ (မဆိုင်ဘဲ)', c:'名詞＋のいかんによらず ／ にかかわらず ／ を問わず', nt:'理由・学歴・結果 စသည်တို့နှင့် မသက်ဆိုင်ဘဲ တသမတ်တည်း ဖြစ်ကြောင်း တရားဝင်ဖော်ပြ။', ex:[['理由のいかんを問わず、納入された入学金は返金しない。','အကြောင်းပြချက် ဘာပဲဖြစ်ဖြစ် ပေးသွင်းပြီးသား ကျောင်းဝင်ကြေး ပြန်မအမ်းပါဘူး။'],['我が社は学歴のいかんによらず、優秀な人材を採用する方針だ。','ကျွန်တော်တို့ကုမ္ပဏီက ပညာအရည်အချင်း ဘာပဲဖြစ်ဖြစ် ထူးချွန်သူကို ခန့်ထားမယ့် မူဝါဒပါ။']] },
+      { n:'82', u:'U07', g:'concession', p:'～は／ならいざ知らず', mj:'～は別だが（＝～は／ならともかく N2）', mm:'~ကတော့ ဘယ်လိုပဲဖြစ်ဖြစ် (အခုကတော့ မတူဘူး)', c:'名詞', nt:'「ならまだしも」(#35) နှင့် ဆင်တူ။ A ကတော့ ထားလိုက်တော့၊ B မှာကျတော့ ဖြစ်နိုင်/မဖြစ်နိုင်။', ex:[['昔はいざ知らず、今は父親も育児に関わることが求められている。','အရင်တုန်းကတော့ ဘယ်လိုပဲဖြစ်ဖြစ် ခုခေတ်မှာ ဖခင်တွေလည်း ကလေးထိန်းရာမှာ ပါဝင်ဖို့ လိုလာတယ်။'],['郊外ならいざ知らず、こんな都会の真ん中にタヌキがすんでいるなんて。','မြို့ပြင်ဆိုရင်တော့ ကိစ္စမရှိပေမဲ့ မြို့လယ်ခေါင်မှာ တာနူကီတွေ နေတာ ဆန်းတယ်။']] },
+      { n:'103', u:'U08', g:'concession', p:'～たりとも…ない', mj:'たとえ～でも…ない（最小数量）', mm:'(တစ်ခု/တစ်စက်) တောင် …မရှိ/မလုပ်နိုင်', c:'最小数量を表す名詞＋たりとも＋動詞否定形', nt:'「一日・一滴・一瞬・一言」ကဲ့သို့ အနည်းဆုံးပမာဏ (1 + 単位) နှင့် ငြင်းဆိုဝါကျ တွဲသုံး။', ex:[['砂漠では一滴たりとも水を無駄にはできない。','သဲကန္တာရမှာ ရေတစ်စက်တောင် မဖြုန်းတီးနိုင်ဘူး။'],['先生の言うことは一言たりとも聞き逃すまいと真剣に聞いた。','ဆရာပြောတာကို စကားတစ်ခွန်းတောင် မလွတ်စေရဘူးဆိုပြီး အလေးအနက် နားထောင်ခဲ့တယ်။']] },
+      { n:'105', u:'U08', g:'concession', p:'～だに…ない', mj:'～さえしない、まったく～しない', mm:'~တောင် မလုပ်・လုံးဝ ~မလုပ်', c:'名詞 ／ 動詞辞書形＋だに＋動詞否定形', nt:'慣用: 「想像だにしない」「夢にだに思わない」「微動だにしない」「一顧だにしない」။', ex:[['銀行が倒産するという、10年前には想像だにしなかったことが現実となった。','ဘဏ်ပြိုလဲမယ်ဆိုတဲ့ လွန်ခဲ့တဲ့ ၁၀ နှစ်က စိတ်ကူးတောင်မယဉ်ခဲ့တဲ့အရာ လက်တွေ့ဖြစ်လာတယ်။'],['その僧侶は微動だにせず2時間以上座禅を続けた。','အဲဒီဘုန်းကြီးက ကိုယ်လုံးတောင်မလှုပ်ဘဲ ၂ နာရီကျော် ဇင်သမာဓိ ဆက်လုပ်ခဲ့တယ်။']] },
+      { n:'117', u:'U09', g:'concession', p:'～こそあれ／～こそすれ／～こそなれ', mj:'～はあっても／しても／にはなっても', mm:'~ရှိ/လုပ်/ဖြစ်သော်လည်း (နောက်ဟာတော့ မဟုတ်)', c:'名＋こそあれ ／ 動マス形＋こそすれ ／ 名・ナ形＋にこそなれ', nt:'A တော့ ရှိ/လုပ်/ဖြစ်နိုင်ပေမယ့် B တော့ လုံးဝမဖြစ်နိုင်ကြောင်း ဆန့်ကျင်ဘက်အလေးပေးသည်။', ex:[['彼は財産こそあれ、身寄りのない寂しい身の上だ。','သူက ပိုင်ဆိုင်မှုတော့ ရှိပေမယ့် ဆွေမျိုးမရှိတဲ့ အထီးကျန်အခြေအနေပဲ။'],['「この投資は利益にこそなれ、絶対損になることはございません」','“ဒီရင်းနှီးမြှုပ်နှံမှုက အမြတ်ရတာပဲရှိမယ်၊ ဘယ်လိုမှ ဆုံးရှုံးမှာ မဟုတ်ပါဘူး။”']] },
+
+      // =======================================================================
+      // 3. IGNORE / REGARDLESS OF (2 items)
+      // =======================================================================
+      { n:'30', u:'U03', g:'ignore', p:'～をものともせずに', mj:'～をまったく問題にしないで', mm:'~ကို မမှုဘဲ・လုံးဝ ပြဿနာအဖြစ် မမြင်ဘဲ (+)', c:'名詞（けが・炎・非難・年の差）', nt:'အခက်အခဲ/အန္တရာယ်/ဝေဖန်မှုကို ရဲရင့်စွာ ကျော်လွှားခြင်း (ချီးကျူးသည့် + အမြင်)။', ex:[['田村選手は右手のけがをものともせずに戦った。','တာမူရာ ကစားသမားက ညာလက်ဒဏ်ရာကို မမှုဘဲ ယှဉ်ပြိုင်ခဲ့တယ်။'],['父親は炎をものともせずに、火の中から子どもを助け出した。','ဖခင်က မီးလျှံကို မမှုဘဲ မီးထဲက ကလေးကို ကယ်ထုတ်ခဲ့တယ်။']] },
+      { n:'48', u:'U04', g:'ignore', p:'～をよそに', mj:'～を無視して', mm:'~ကို ဂရုမစိုက်ဘဲ・လျစ်လျူရှုပြီး (-)', c:'名詞（心配・期待・反対・冷たい視線）', nt:'မိဘ/ပတ်ဝန်းကျင်၏ စိတ်ပူမှု・ကန့်ကွက်မှုကို ဂရုမစိုက်ဘဲ ကိုယ်လုပ်ချင်ရာလုပ်ခြင်း (ဝေဖန်သည့် - အမြင်)။', ex:[['親の心配をよそに、息子は遊んでばかりいる。','မိဘရဲ့ စိတ်ပူပန်မှုကို ဂရုမစိုက်ဘဲ သားက ကစားနေတာချည်းပဲ။'],['住民の反対をよそに、高層マンションの建設は着々と進められた。','ဒေသခံတွေရဲ့ ကန့်ကွက်မှုကို လျစ်လျူရှုပြီး တိုက်ခန်းဆောက်လုပ်ရေး ရှေ့ဆက်ခဲ့တယ်။']] },
+
+      // =======================================================================
+      // 4. NO NEED / NOT WORTH (3 items)
+      // =======================================================================
+      { n:'37', u:'U03', g:'noneed', p:'～には及ばない（およばない）', mj:'～する必要はない、～しなくてもいい', mm:'~လုပ်စရာ မလိုပါဘူး・~မလုပ်လည်း ရပါတယ်', c:'名詞 ／ 動詞の辞書形（ご心配・お礼・来る）', nt:'တစ်ဖက်လူ၏ ကူညီမှု/စိတ်ပူမှုကို ယဉ်ကျေးစွာ ငြင်းပယ်ရာတွင် သုံးသည်။ (及ぶ = မီသည်/ကျယ်ပြန့်သည်)', ex:[['「わざわざ来ていただくには及びません。メールでの連絡で十分です」','“အထူးတလည် လာပေးစရာ မလိုပါဘူး။ အီးမေးလ်နဲ့ဆို လုံလောက်ပါတယ်။”'],['「ご心配には及びません。必ず間に合わせます」','“စိတ်ပူစရာ မလိုပါဘူး။ သေချာပေါက် အချိန်မီအောင် လုပ်ပါမယ်။”']] },
+      { n:'42', u:'U04', g:'noneed', p:'～までもない／～までもなく', mj:'（簡単・当然だから）そこまでする必要はない', mm:'~လုပ်စရာတောင် မလိုဘူး (လွယ်/သဘာဝကျလို့)', c:'動詞の辞書形（説明する・頼む・言う）', nt:'「言うまでもなく」= ပြောစရာမလိုဘဲ (もちろん နှင့်တူ)။ 「には及ばない」ထက် "လွယ်လွန်းလို့" သဘောပါ။', ex:[['これくらいの故障なら、専門家に頼むまでもない。私でも直せる。','ဒီလောက်ပျက်တာ ကျွမ်းကျင်သူကို ခေါ်စရာမလိုဘူး။ ကျွန်တော်ကိုယ်တိုင် ပြင်နိုင်တယ်။'],['「言うまでもなく、出席率があまりに悪い学生はビザの更新ができません」','“ပြောစရာမလိုဘဲ တက်ရောက်နှုန်းညံ့တဲ့ ကျောင်းသားတွေ ဗီဇာသက်တမ်းတိုးမရပါ။”']] },
+      { n:'97', u:'U08', g:'noneed', p:'～にはあたらない', mj:'～するほどのことではない、適当ではない', mm:'~လုပ်စရာမလိုလောက်ပါ・~လုပ်တာ မသင့်တော်ပါ', c:'動詞の辞書形（驚く・非難する・同情する）', nt:'အံ့ဩစရာ၊ အပြစ်တင်စရာ၊ သနားစရာ မလိုကြောင်း ပြောသူ၏ အကဲဖြတ်ချက်။', ex:[['14歳で優勝したからといって驚くにはあたらない。','အသက် ၁၄ နှစ်မှာ ချန်ပီယံဖြစ်လို့ဆိုပြီး အံ့ဩစရာမလိုပါဘူး။'],['彼女の行為は非難されるにはあたらないと思う。','သူမရဲ့ လုပ်ရပ်ကို အပြစ်တင်စရာ မလိုဘူးလို့ ထင်တယ်။']] },
+
+      // =======================================================================
+      // 5. MUST / PROHIBITION / INDISPENSABLE (8 items)
+      // =======================================================================
+      { n:'5', u:'U01', g:'must', p:'～なしに（は）', mj:'～がない状態で', mm:'~မရှိတဲ့အခြေအနေမှာ・~မရှိဘဲ', c:'名詞（予告・断り・コンピューター・涙）', nt:'「～なしに」= ~မရှိဘဲ / 「～なしには…ない」= ~မရှိဘဲ မဖြစ်နိုင် (#80 なくして နှင့်တူ)။', ex:[['予告なしに会社から解雇された。','ကြိုတင်အသိပေးခြင်း မရှိဘဲ ကုမ္ပဏီက ထုတ်ပယ်ခံရတယ်။'],['彼の半生は涙なしには聞けなかった。','သူ့ရဲ့ ဘဝတစ်ဝက်အကြောင်းကို မျက်ရည်မကျဘဲ နားမထောင်နိုင်ခဲ့ဘူး။']] },
+      { n:'17', u:'U02', g:'must', p:'～ことなしに', mj:'～しないで～する', mm:'~မလုပ်ဘဲ ~လုပ်သည်', c:'動詞の辞書形', nt:'「～なしに」(#5) ၏ ကြိယာတွဲပုံစံ။ 「～ことなしには…ない」= ~မလုပ်ဘဲ မသိ/မဖြစ်နိုင်။', ex:[['彼はだれにも相談することなしに、一人で退職を決めてしまった。','သူက ဘယ်သူ့ကိုမှ မတိုင်ပင်ဘဲ တစ်ယောက်တည်း အလုပ်ထွက်ဖို့ ဆုံးဖြတ်လိုက်တယ်။'],['住んでみることなしには、雪国の不便さは実感できないだろう。','နေကြည့်တာမရှိဘဲ နှင်းကျဒေသရဲ့ အဆင်မပြေမှုကို အမှန်တကယ် သိမှာမဟုတ်ဘူး။']] },
+      { n:'19', u:'U02', g:'must', p:'～べからず／～べからざる', mj:'～してはいけない（書き言葉・禁止）', mm:'~မလုပ်ရ・~မလုပ်သင့် (စာရေး・တားမြစ်)', c:'動詞の辞書形（※する→する／すべからず）', nt:'べからず(ဝါကျအဆုံး တားမြစ်) / べからざる＋名詞 (欠くべからざる=မရှိမဖြစ်・許すべからざる=ခွင့်မလွှတ်နိုင်)။', ex:[['関係者以外、ここに駐車するべからず。','သက်ဆိုင်သူမှလွဲ၍ ဒီမှာ ကားမရပ်ရ။'],['植物の成長にとって、日光は欠くべからざるものだ。','အပင်ကြီးထွားဖို့ နေရောင်ခြည်က မရှိမဖြစ်အရာပဲ။']] },
+      { n:'53', u:'U05', g:'must', p:'～ずには／ないではすまない', mj:'必ず～しなければならない（許されない）', mm:'~မလုပ်ဘဲ မပြီးနိုင်ဘူး・~မလုပ်လို့ မဖြစ်ဘူး', c:'動詞ナイ形（する＋ず→せず）', nt:'လူမှုရေးတာဝန်အရ မလုပ်လျှင် ခွင့်မလွှတ်နိုင်သောကြောင့် မဖြစ်မနေ လုပ်ရမည်။', ex:[['実際に損害を与えたのだから、弁償しないではすまないだろう。','တကယ်ပျက်စီးဆုံးရှုံးမှု ဖြစ်စေခဲ့တာမို့ လျော်ကြေးမပေးဘဲ မပြီးနိုင်ဘူး။'],['マスコミに知られた以上、事実を公表せずにはすまない。','မီဒီယာတွေ သိသွားပြီမို့ အချက်အလက်မှန်ကို ထုတ်ပြန်ကြေညာမှ ဖြစ်မယ်။']] },
+      { n:'65', u:'U06', g:'must', p:'～ずには／ないではおかない', mj:'必ず～する、しないままでは終わらない', mm:'မဖြစ်မနေ ~လုပ်မည်・မလုပ်ဘဲ မနေနိုင်ဘူး', c:'動詞ナイ形（する＋ず→せず）', nt:'① ခိုင်မာသောဆုံးဖြတ်ချက် (仕返ししないではおかない) ② အလိုလိုဖြစ်ပေါ်စေ (感動させずにはおかない)။', ex:[['「こんなひどいことをされたのだ。仕返ししないではおかないぞ」','“ဒီလိုဆိုးဆိုးရွားရွား လုပ်ခံရတာကိုး။ ပြန်လက်စားမချေဘဲ မနေဘူးနော်။”'],['その写真は見る者を感動させずにはおかなかった。','အဲဒီဓာတ်ပုံက ကြည့်သူကို စိတ်လှုပ်ရှားခံစားစေဖို့ မလွဲမသွေ ဖြစ်စေခဲ့တယ်။']] },
+      { n:'80', u:'U07', g:'must', p:'～なくして（は）', mj:'～がなければ（後ろは否定表現）', mm:'~မရှိရင် …မဖြစ်နိုင်/မရဘူး', c:'名詞（努力・協力・理解・存在）', nt:'မရှိမဖြစ် လိုအပ်ချက်ကို ဖော်ပြပြီး နောက်တွင် ငြင်းဆိုချက် (あり得ない・できない) လာသည်။', ex:[['努力なくして成功はあり得ない。','ကြိုးစားမှု မရှိဘဲ အောင်မြင်မှု ဖြစ်နိုင်ခြေ မရှိဘူး။'],['市民の協力なくしては、オリンピックは開催できない。','ပြည်သူတွေ ပူးပေါင်းဆောင်ရွက်မှု မရှိရင် အိုလံပစ် မကျင်းပနိုင်ဘူး။']] },
+      { n:'90', u:'U07', g:'must', p:'～あっての…', mj:'～があるからこそ…の存在が可能だ', mm:'~ရှိလို့သာ …တည်ရှိနိုင်တာ', c:'名詞＋あっての＋名詞', nt:'「～なくして」၏ အပြုသဘော (Positive) ပုံစံ။ ရှေ့ကနာမ်မရှိလျှင် နောက်ကနာမ် မတည်ရှိနိုင်။', ex:[['家族あっての私だ。仕事のために家族を犠牲にする気はない。','မိသားစုရှိလို့သာ ကျွန်တော် ဖြစ်တာ။ မိသားစုကို စွန့်လွှတ်ဖို့ စိတ်မရှိဘူး။'],['美しい自然あっての観光地だ。','လှပတဲ့ သဘာဝရှိလို့သာ ခရီးသွားဒေသ ဖြစ်တာ။']] },
+      { n:'101', u:'U08', g:'must', p:'～を余儀なくされる／させる', mj:'やむを得ず～しなければならなくなる（書き言葉）', mm:'မလွဲမရှောင်သာ ~လုပ်ရတော့မည် (စာရေး)', c:'名詞（帰国・中止・撤退・変更）', nt:'မလိုလားသော်လည်း အခြေအနေ (病気・不況) ကြောင့် မလွှဲသာဘဲ လုပ်ရခြင်း။', ex:[['不況のため、A社はアメリカからの撤退を余儀なくされた。','စီးပွားပျက်ကပ်ကြောင့် A ကုမ္ပဏီ အမေရိကကနေ မလွဲမရှောင်သာ ရုပ်သိမ်းရတယ်။'],['突然の失明が彼に帰国を余儀なくさせた。','ရုတ်တရက် မျက်စိကွယ်သွားတာက သူ့ကို နိုင်ငံပြန်ခိုင်းလိုက်ရတယ်။']] },
+
+      // =======================================================================
+      // 6. ONLY / UNIQUE / FULL OF (7 items)
+      // =======================================================================
+      { n:'9', u:'U01', g:'only', p:'～まみれ', mj:'汚いものが表面全体に付いている状態', mm:'(ညစ်ပတ်သောအရာ) မျက်နှာပြင်တစ်ခုလုံး ပေကျံနေသည်', c:'名詞（血・汗・泥・ほこり・油・あか）', nt:'「ずくめ」နှင့်မတူ အညစ်အကြေး/အရည် စသည် မျက်နှာပြင်တွင် ကပ်ပေနေခြင်း။ 「～にまみれる」= ရွှဲနစ်/ပေကျံ။', ex:[['病院には電車の事故で血まみれになった人が運ばれてきた。','ရထားမတော်တဆမှုကြောင့် သွေးတွေပေကျံနေသူတွေ ဆေးရုံပို့လာခဲ့တယ်။'],['3時間もサッカーをしていた息子は、汗まみれ、泥まみれで帰宅した。','၃ နာရီလုံး ဘောလုံးကစားခဲ့တဲ့သား ချွေးတွေရွှံ့တွေပေကျံပြီး ပြန်လာတယ်။']] },
+      { n:'13', u:'U01', g:'only', p:'～放題（ほうだい）', mj:'したいだけする（－）、(－)の状態が進むままにする', mm:'လုပ်ချင်သလောက်လုပ်သည်・ပစ်ထားတဲ့အတိုင်း ဖြစ်နေသည်', c:'動詞のマス形（散らかし・言いたい・伸び・荒れ）', nt:'「飲み/食べ放題」မှအပ များသောအားဖြင့် စည်းကမ်းမရှိ ပစ်ထား/လုပ်ချင်ရာလုပ်သည့် (-) သဘောတွင် သုံး။', ex:[['日ごろの不満を言いたい放題言ったら、気分がすっきりした。','နေ့စဉ်မကျေနပ်မှုတွေ ပြောချင်သလောက် ပြောလိုက်တော့ စိတ်ပေါ့သွားတယ်။'],['その家は長い間手入れされていなかったので、荒れ放題だった。','အဲဒီအိမ်က အချိန်ကြာကြာ ပြင်ဆင်မထားလို့ ပျက်စီးနေတဲ့အတိုင်း ရှိခဲ့တယ်။']] },
+      { n:'24', u:'U02', g:'only', p:'～ずくめ', mj:'～ばかり', mm:'~ချည်းပဲ (အပြည့်)', c:'名詞（黒・規則・楽しいこと・いいこと）', nt:'အရောင်၊ စည်းကမ်း၊ ကောင်းသော/ဆိုးသောအရာ တစ်မျိုးတည်းချည်း ပြည့်နေခြင်း။', ex:[['ホームステイは楽しいことずくめだった。','ဟုမ်းစတေးက ပျော်စရာတွေချည်းပဲ ဖြစ်ခဲ့တယ်။'],['昇進する、結婚が決まる、宝くじに当たると、いいことずくめだ。','ရာထူးတိုး၊ လက်ထပ်ဖို့ဆုံးဖြတ်၊ ထီပေါက်ဆိုတော့ ကောင်းတာတွေချည်းပဲ။']] },
+      { n:'27', u:'U03', g:'only', p:'～だけ（のことはやった／～だけ～／～だけは～）', mj:'①最低限はした ②したいだけ全部 ③結果は期待しない', mm:'①လုပ်သင့်သလောက်လုပ်ပြီး ②လုပ်ချင်သလောက်အကုန် ③လုပ်တော့လုပ်ကြည့်', c:'動詞の辞書形', nt:'① やるだけのことはやった ② 泣くだけ泣いたら ③ 頼むだけは頼んでみたら', ex:[['やるだけのことはやった。あとは結果を待つばかりだ。','လုပ်သင့်သလောက်တော့ လုပ်ပြီးပြီ။ ကျန်တာက ရလဒ်စောင့်ရုံပဲ။'],['「だめもとで、頼むだけは頼んでみたら？」','“မရလည်း နစ်နာစရာမရှိတာမို့ တောင်းတော့ တောင်းကြည့်လိုက်ပါလား။”']] },
+      { n:'38', u:'U03', g:'only', p:'～ならでは（の）', mj:'～だけができる、～以外にはない（ほめる）', mm:'~မှသာ ရနိုင်တဲ့・~ဆီမှာသာ ရှိတဲ့ (ချီးမွမ်း)', c:'名詞', nt:'အခြားနေရာ/လူတွင် မရှိနိုင်သော ထူးခြားကောင်းမွန်မှုကို ချီးမွမ်းရာတွင် သုံးသည်။', ex:[['京都には古い町ならではの落ち着きがある。','ကျိုတိုမှာ ရှေးဟောင်းမြို့တွေမှာသာ တွေ့ရတဲ့ တည်ငြိမ်မှု ရှိတယ်။'],['大画面の迫力が楽しめるのは映画館ならではだ。','မျက်နှာပြင်ကြီးရဲ့ အားပြင်းမှုကို ခံစားနိုင်တာ ရုပ်ရှင်ရုံမှာသာ ဖြစ်တယ်။']] },
+      { n:'43', u:'U04', g:'only', p:'～までだ／～までのことだ', mj:'①他のことがだめでも～すればいい ②単にこれだけの理由', mm:'①~လုပ်လိုက်ရုံပဲ ②ဒီအကြောင်းကြောင့် လုပ်ခဲ့ရုံပါပဲ', c:'①動詞辞書形 ②動詞タ形', nt:'接続ဖြင့်ခွဲပါ: ① 辞書形＋までだ (မရလည်းဒါလုပ်ရုံ) ② タ形＋までだ (အထူးအကြောင်းမရှိ ဒါကြောင့်ရုံ)။', ex:[['終バスが行ってしまったならしかたがない。歩いて帰るまでだ。','နောက်ဆုံးဘတ်စ်ကား ထွက်သွားပြီဆို လမ်းလျှောက်ပြန်လိုက်ရုံပဲ။'],['特に用事はない。元気かどうか気になって電話してみたまでだ。','အထူးကိစ္စမရှိပါ။ နေကောင်းလား စိတ်ထဲရှိလို့ ဖုန်းဆက်ကြည့်ခဲ့ရုံပါပဲ။']] },
+      { n:'71', u:'U06', g:'only', p:'～をおいて…ない', mj:'～以外には…ない', mm:'~မှလွဲရင် …မရှိဘူး', c:'名詞（彼女・彼・今・アメリカ）', nt:'တစ်ဦးတည်း/တစ်ခုတည်းသာ အသင့်တော်ဆုံးဖြစ်ကြောင်း အခိုင်အမာပြောသည်။ (をおいてほかにない)', ex:[['彼をおいてこの仕事を任せられる人物はいない。','သူမှလွဲရင် ဒီအလုပ်ကို ယုံယုံကြည်ကြည် အပ်နှင်းနိုင်မယ့်သူ မရှိဘူး။'],['世界を旅して歩くのは、学生時代の今をおいてないと思う。','ကမ္ဘာပတ်ခရီးသွားဖို့က ကျောင်းသားဘဝ အခုအချိန်မှလွဲရင် မရှိဘူးလို့ ထင်တယ်။']] },
+
+      // =======================================================================
+      // 7. COMPARE / BOTH / NOT ONLY (11 items)
+      // =======================================================================
+      { n:'2', u:'U01', g:'compare', p:'～すら', mj:'～も（もちろん～も）＝～さえ（N3）', mm:'~တောင် (~ဆိုတာ ပြောစရာမလိုဘူး)', c:'名詞（＋ですら・にすら）', nt:'「さえ」ထက် စာရေးဆန်/လေးနက်ပြီး အနိမ့်ဆုံး/အလွယ်ဆုံး ဥပမာကို ထုတ်ပြသည်။ 「はおろか…すら」တွဲသုံးများ။', ex:[['忙しくて食事をとる時間すらない。','အလုပ်များလို့ အစားစားဖို့ အချိန်တောင် မရှိဘူး။'],['そんな簡単なこと、子どもですらできる。','အဲဒီလို လွယ်တဲ့အလုပ်ကို ကလေးတောင် လုပ်နိုင်တယ်။']] },
+      { n:'6', u:'U01', g:'compare', p:'～にひきかえ', mj:'～に比べて、～と対照的に', mm:'~နှင့် နှိုင်းယှဉ်ရင်・~နှင့် ဆန့်ကျင်ဘက်အနေနဲ့', c:'名詞（または 普通体＋のにひきかえ）', nt:'A နှင့် B နှစ်ခု သိသိသာသာ ဆန့်ကျင်ကွာခြားနေကြောင်း နှိုင်းယှဉ်ပြသည်။ 「それにひきかえ」= အဲဒါနဲ့ဆန့်ကျင်ပြီး။', ex:[['猛暑だった昨年にひきかえ今年は冷夏だ。','အပူလှိုင်းပြင်းထန်ခဲ့တဲ့ ပြီးခဲ့တဲ့နှစ်နဲ့ မတူဘဲ ဒီနှစ်က နွေရာသီ အေးတယ်။'],['兄が社交的なのにひきかえ弟はもの静かだ。','အစ်ကိုက ဆက်ဆံရေးကောင်းတာနဲ့ ဆန့်ကျင်ပြီး မောင်လေးက တိတ်ဆိတ်တယ်။']] },
+      { n:'8', u:'U01', g:'compare', p:'～にもまして', mj:'～以上に', mm:'~ထက် ပိုပြီး', c:'名詞 ／ 疑問詞（いつ・それ・何）', nt:'「いつにもまして」(ပုံမှန်ထက်ပို) / 「何にもまして」(ဘာထက်မဆို) / 「それにもまして」(အဲဒီထက်ပို)။', ex:[['花嫁姿の彼女はいつにもましてきれいだった。','သတို့သမီးဝတ်စုံနဲ့ သူမက ပုံမှန်ထက် ပိုလှခဲ့တယ်။'],['母親にとって、何にもましてうれしいのは子どもの幸せだ。','မိခင်အတွက် ဘာထက်မဆို အဝမ်းသာဆုံးက ကလေးတွေ ပျော်ရွှင်တာပဲ။']] },
+      { n:'18', u:'U02', g:'compare', p:'～という／いったところだ', mj:'だいたい～くらいだ', mm:'ခန့်မှန်းအားဖြင့် ~လောက်ပဲ', c:'名詞（3分の1・まあまあ・15万円）', nt:'ပမာဏ/အဆင့်အတန်းကို ခန့်မှန်းခြေ (အများဆုံး ဒီလောက်ပဲ) ဟု ဖော်ပြသည်။', ex:[['「卒論、どこまで進んだ？」「3分の1といったところかな」','“ဘွဲ့စာတမ်း ဘယ်လောက်ထိ ရောက်ပြီလဲ။” “သုံးပုံတစ်ပုံလောက်ပေါ့။”'],['1カ月の生活費は部屋代も入れて14、15万円というところです。','တစ်လနေထိုင်စရိတ်က အခန်းခပါ ယန်း ၁၄၊ ၁၅ သောင်းလောက်ပါ။']] },
+      { n:'23', u:'U02', g:'compare', p:'～なり…なり', mj:'例えば～とか…とか（どちらかを選ぶ）', mm:'ဥပမာ ~ဒါမှမဟုတ် ~ (တစ်ခုခုရွေးချယ်)', c:'名詞・動詞辞書形＋なり＋名詞・動詞辞書形＋なり', nt:'အကြံပေးခြင်း/ကမ်းလှမ်းခြင်းတွင် ဥပမာ ၂ ခုပြပြီး တစ်ခုခုရွေးစေသည်။ 慣用: 「大なり小なり」= အကြီးအသေး။', ex:[['「困ったことがあるなら、先生なり友達なりに相談してみたら？」','“အခက်အခဲရှိရင် ဆရာ ဒါမှမဟုတ် သူငယ်ချင်းနဲ့ တိုင်ပင်ကြည့်ပါလား။”'],['「お茶なりコーヒーなり、お好きなものをどうぞ」','“လက်ဖက်ရည် ဒါမှမဟုတ် ကော်ဖီ ကြိုက်တာကို ယူပါ။”']] },
+      { n:'33', u:'U03', g:'compare', p:'～といい…といい', mj:'～も…も（評価・批判の内容）', mm:'~လည်းကောင်း …လည်းကောင်း (အကဲဖြတ်・ဝေဖန်)', c:'名詞＋といい＋名詞＋といい', nt:'ဥပမာ ၂ ခုထုတ်ပြ၍ ခြုံငုံအကဲဖြတ်ချက် (+) သို့မဟုတ် (-) ပေးသည်။', ex:[['このかばんは大きさといいデザインといい、通勤にぴったりだ。','ဒီအိတ်က အရွယ်အစားရော ဒီဇိုင်းပါ အလုပ်သွားဖို့ အံကိုက်ပဲ။'],['このレポートは内容といい構成といい、大学生レベルとはいえない。','ဒီအစီရင်ခံစာက အကြောင်းအရာရော ဖွဲ့စည်းပုံပါ တက္ကသိုလ်အဆင့် မရှိဘူး။']] },
+      { n:'47', u:'U04', g:'compare', p:'～はおろか', mj:'～はもちろん…も', mm:'~တင်မကဘဲ・~ဆိုတာ ပြောစရာတောင်မလို', c:'名詞', nt:'အခြေခံ A တင်မကဘဲ ပိုကြီး/ပိုပြင်းထန်သော B ပါ ဖြစ်သည်/မရှိ။ (も・まで・すら と共起)', ex:[['A氏はだまされて、貯金はおろか、住む所も失った。','မစ္စတာ A က လိမ်ခံရပြီး စုငွေတင်မက နေစရာပါ ဆုံးရှုံးခဲ့တယ်။'],['30年前、この村には電話はおろか、電気すらなかった。','လွန်ခဲ့တဲ့ ၃၀ နှစ်က ဒီရွာမှာ ဖုန်းတင်မက လျှပ်စစ်မီးတောင် မရှိခဲ့ဘူး။']] },
+      { n:'52', u:'U04', g:'compare', p:'～もさることながら', mj:'～ももちろんだが（後ろを強調）', mm:'~လည်း ဟုတ်ပေမယ့် (နောက်ကအချက်က ပိုအရေးကြီး)', c:'名詞', nt:'A ကို အသိအမှတ်ပြုပြီး နောက်က B ကို ပိုမိုအလေးပေး ဖော်ပြသည်။', ex:[['結果もさることながら、原因が問題だ。','ရလဒ်လည်း ပြဿနာဟုတ်ပေမယ့် အကြောင်းရင်းက ပိုပြီးပြဿနာပဲ။'],['A社は性能の良さもさることながら、アフターケアの良さで信頼を得ている。','A ကုမ္ပဏီက စွမ်းဆောင်ရည်ကောင်းတာတင်မက အရောင်းလွန်ဝန်ဆောင်မှုကောင်းလို့ ယုံကြည်မှုရထားတယ်။']] },
+      { n:'75', u:'U06', g:'compare', p:'～からある／～からの（値段は～からする）', mj:'～以上もある（数の大きさを強調）', mm:'~ထက် မနည်းရှိသည် (ပမာဏကြီးမားမှု)', c:'数を表す言葉（150キロ・5万・5,000万円）', nt:'အလေးချိန်/အရေအတွက်=「からある/からの」။ ဈေးနှုန်း(値段)=「からする」သုံးရမည်။', ex:[['高橋選手は150キロからあるバーベルを軽々と持ち上げた。','တာကာဟာရှိက ၁၅၀ ကီလိုထက်မနည်းတဲ့ ဘားဘဲလ်ကို လွယ်လွယ်မတင်လိုက်တယ်။'],['東京23区では、庭付き一戸建ては5,000万円からする。','တိုကျို ၂၃ ခရိုင်မှာ ဥယျာဉ်ပါတစ်အိမ်တစ်ယာက ယန်းသန်း ၅၀ ထက်မနည်း ဈေးကြီးတယ်။']] },
+      { n:'86', u:'U07', g:'compare', p:'～といわず…といわず', mj:'～も…も全部', mm:'~ရော …ရော အားလုံး (တစ်ခုမကျန်)', c:'名詞＋といわず＋名詞＋といわず', nt:'「といい」(#33) က အကဲဖြတ်ချက်၊ 「といわず」က နေရာ/အရာအားလုံး မကျန် ဖြစ်နေခြင်း။', ex:[['息子は顔といわず手足といわず、泥だらけになって帰ってきた。','သားက မျက်နှာရော လက်ခြေရော ရွံ့တွေပေကျံပြီး ပြန်လာတယ်။'],['冷蔵庫が壊れ、肉と言わず魚と言わず、全部だめになった。','ရေခဲသေတ္တာပျက်လို့ အသားရော ငါးရော အားလုံး ပျက်စီးသွားတယ်။']] },
+      { n:'102', u:'U08', g:'compare', p:'～は…と／～と…が相まって', mj:'～と…の両方がいっしょになって→結果（書き言葉）', mm:'~နှင့် …နှစ်ခုလုံး ပေါင်းစပ်၍ (ရလဒ်ဖြစ်ပေါ်)', c:'名詞（素質と努力・干ばつと内戦・休日と好天）', nt:'အကြောင်းရင်း ၂ ခု ပေါင်းစပ်ပြီး ပိုမိုကြီးမားသော ရလဒ် (+) / (-) ထွက်ပေါ်လာခြင်း။', ex:[['彼女の素質は、人一倍の努力と相まって、見事に花を開いた。','သူမပါရမီက သာမန်ထက်ကြိုးစားမှုနဲ့ ပေါင်းစပ်ပြီး ထူးခြားစွာ ပွင့်လန်းခဲ့တယ်။'],['休日と好天が相まって、行楽地はどこも大変なにぎわいだった。','အားလပ်ရက်နဲ့ ရာသီဥတုကောင်းတာ ပေါင်းစပ်ပြီး ခရီးသွားဒေသတွေ စည်ကားခဲ့တယ်။']] },
+
+      // =======================================================================
+      // 8. SIMULTANEOUS / REPEATED (8 items)
+      // =======================================================================
+      { n:'4', u:'U01', g:'simultaneous', p:'～ながらに／～ながらの', mj:'その状態のままで（慣用的表現）', mm:'ထိုအခြေအနေအတိုင်းပဲ (မွေးရာပါ・အရင်အတိုင်း)', c:'名詞 ／ 動詞のマス形（涙・昔・生まれ・居）', nt:'慣用: 涙ながらに / 昔ながらの / 生まれながらにして / 居ながらにして(ရှိရာနေရာကနေပဲ)။', ex:[['このあたりはまだ昔ながらの田園風景があちこちに見られる。','ဒီနားမှာ အရင်အတိုင်း ကျေးလက်ရှုခင်းတွေ နေရာအနှံ့ တွေ့ရတုန်းပဲ။'],['インターネットを利用すると、居ながらにして米国の授業も受けられる。','အင်တာနက်သုံးရင် ရှိရာနေရာကနေပဲ အမေရိကန်သင်ခန်းစာတွေ တက်နိုင်တယ်။']] },
+      { n:'20', u:'U02', g:'simultaneous', p:'～つつ（も）', mj:'①～しながら同時に（書き言葉） ②～けれども（逆接）', mm:'①~လုပ်ရင်း တစ်ပြိုင်နက် ②~ဖြစ်ပေမယ့် (စာရေး)', c:'動詞のマス形', nt:'「ながら(も)」၏ စာရေးဆန်သော ပုံစံ။ ① 働きつつ書く ② 嘘と知りつつ貸した။', ex:[['彼は公務員として働きつつ小説を書きつづけ、賞を受賞した。','သူက ဝန်ထမ်းလုပ်ရင်း ဝတ္ထုဆက်ရေးပြီး နာမည်ကြီးဆုကို ရခဲ့တယ်။'],['頭では「行かなければ」と考えつつも、体が動かなかった。','စိတ်ထဲမှာ “သွားရမယ်” လို့ တွေးပေမယ့် ကိုယ်ခန္ဓာက မလှုပ်ရှားနိုင်ခဲ့ဘူး။']] },
+      { n:'62', u:'U05', g:'simultaneous', p:'～かたわら', mj:'主に～の仕事をしながらその一方で', mm:'~အလုပ်ကို လုပ်ရင်း အခြားတစ်ဖက်မှာလည်း', c:'名詞＋の ／ 動詞の辞書形', nt:'ကာလတစ်ခုကြာ အဓိကအလုပ် (子育て・研究・教える) လုပ်ရင်း အခြားလုပ်ငန်း တွဲလုပ်ခြင်း။', ex:[['彼女は子育てのかたわら、大学で心理学を学んでいる。','သူမက ကလေးစောင့်ရှောက်ရင်း တက္ကသိုလ်မှာ စိတ်ပညာ လေ့လာနေတယ်။'],['林教授は大学で教えるかたわら、エッセイストとしても活躍している。','ဟာယရှီ ပါမောက္ခက တက္ကသိုလ်မှာ သင်ကြားရင်း စာရေးဆရာလည်း လုပ်နေတယ်။']] },
+      { n:'81', u:'U07', g:'simultaneous', p:'～そばから', mj:'～とすぐに（同じことを繰り返す）', mm:'~လုပ်လိုက်တာနဲ့ ချက်ချင်း (ထပ်ခါထပ်ခါ)', c:'動詞の【辞書形・タ形】', nt:'လုပ်ပြီးတာနဲ့ ချက်ချင်း ပြန်ပျက်/မေ့/ရောင်းကုန် စသည်ဖြင့် အကြိမ်ကြိမ် ထပ်ဖြစ်ခြင်း။', ex:[['掃除をするそばから子どもが散らかしてしまう。','သန့်ရှင်းရေး လုပ်လိုက်တာနဲ့ ကလေးက ချက်ချင်း ပြန်ရှုပ်ပစ်တယ်။'],['新しいカタカナ言葉は聞いたそばから忘れてしまう。','ကတ်တကာနာ စကားလုံးအသစ်တွေ ကြားတာနဲ့ ချက်ချင်း မေ့သွားတယ်။']] },
+      { n:'83', u:'U07', g:'simultaneous', p:'～がてら', mj:'～を兼ねて、～のついでに', mm:'~လုပ်ရင်းနဲ့ (လမ်းကြုံ/ပေါင်းစပ်၍)', c:'名詞（散歩・買い物・運動・お遊び・動詞マス形）', nt:'နေ့စဉ်လှုပ်ရှားမှု (လမ်းလျှောက်・ဈေးဝယ်) လုပ်ရင်း အခြားကိစ္စတစ်ခုပါ တစ်ခါတည်းလုပ်ခြင်း။', ex:[['散歩がてら、公園の花火大会に出かけた。','လမ်းလျှောက်ရင်း ပန်းခြံက မီးရှူးမီးပန်းပွဲကို သွားခဲ့တယ်။'],['買い物がてら、銀行へ行って用事を済ませた。','ဈေးဝယ်ရင်း ဘဏ်သွားပြီး ကိစ္စပြီးအောင် လုပ်ခဲ့တယ်။']] },
+      { n:'84', u:'U07', g:'simultaneous', p:'～かたがた', mj:'2つの目的を持って～する（改まった表現）', mm:'~ရင်းနဲ့ (ရည်ရွယ်ချက် ၂ ခုဖြင့်・တရားဝင်)', c:'動作性の名詞（お礼・お見舞い・お知らせ・ご挨拶）', nt:'「～がてら」၏ တရားဝင်/ယဉ်ကျေးသော ပုံစံ။ ရည်ရွယ်ချက် ၂ ခုလုံး အရေးကြီးသည်။', ex:[['「お礼かたがた今後のことをご相談に参りました」','“ကျေးဇူးတင်စကားပြောရင်း ဆက်လက်ဆောင်ရွက်မယ့်ကိစ္စ ဆွေးနွေးဖို့ လာပါတယ်။”'],['4月より事務所が移転致しました。お知らせかたがたご挨拶申し上げます。','ဧပြီလကစပြီး ရုံးခန်းပြောင်းရွှေ့ပါပြီ။ အသိပေးရင်း နှုတ်ခွန်းဆက်သပါတယ်။']] },
+      { n:'89', u:'U07', g:'simultaneous', p:'～につけ ／ ～につけ…につけ', mj:'①～するといつも（感情） ②何かにつけて ③どちらの場合も', mm:'①~တိုင်း (ခံစားချက်) ②အကြောင်းရှိတိုင်း ③~လည်းဖြစ် ~လည်းဖြစ်', c:'①動辞書形 ②何かにつけ(て) ③名詞・動/イ形辞書形', nt:'「思い出すにつけ」「何かにつけて」「うれしいにつけ悲しいにつけ」「それにつけても」။', ex:[['試験での失敗を思い出すにつけ、悔しさがよみがえる。','စာမေးပွဲကျရှုံးတာ သတိရတိုင်း နာကျည်းမှု ပြန်ပေါ်လာတယ်။'],['うれしいにつけ悲しいにつけ、私は母に手紙を書いた。','ဝမ်းသာလည်းဖြစ် ဝမ်းနည်းလည်းဖြစ် ကျွန်တော် အမေ့ဆီ စာရေးခဲ့တယ်။']] },
+      { n:'115', u:'U09', g:'simultaneous', p:'～つ～つ', mj:'～たり～たり（反復・交互）', mm:'~လိုက် ~လိုက် (အပြန်အလှန်)', c:'動詞マス形＋つ＋対になる動詞マス形＋つ', nt:'慣用: 行きつ戻りつ / 抜きつ抜かれつ / 押しつ押されつ / 持ちつ持たれつ (အပြန်အလှန်မှီခို)။', ex:[['レースの最後は抜きつ抜かれつの大接戦だった。','ပြိုင်ပွဲနောက်ဆုံးမှာ ကျော်လိုက် ကျော်ခံလိုက်နဲ့ အပြင်းအထန် ယှဉ်ပြိုင်ခဲ့ကြတယ်။'],['我が社とA社は持ちつ持たれつの関係だ。','ကျွန်တော်တို့ကုမ္ပဏီနဲ့ A ကုမ္ပဏီက အပြန်အလှန် ကူညီမှီခိုနေတဲ့ ဆက်ဆံရေးပဲ။']] },
+
+      // =======================================================================
+      // 9. WORTH / STATUS / STANDARD / NATURAL (10 items)
+      // =======================================================================
+      { n:'7', u:'U01', g:'worth', p:'～にかかわる', mj:'～に関係する、～に重大な影響がある', mm:'~နှင့် ဆက်စပ်သည်・~အပေါ် အရေးကြီးသော သက်ရောက်မှုရှိ', c:'名詞（命・プライバシー・名誉・メンツ）', nt:'အသက်၊ ဂုဏ်သိက္ခာ၊ ကိုယ်ရေးလုံခြုံမှု စသည့် အရေးကြီးအရာများကို ထိခိုက်သက်ရောက်ခြင်း။', ex:[['検査の結果、命にかかわる病気ではないことがわかってほっとした。','စစ်ဆေးမှုအရ အသက်နဲ့ဆိုင်တဲ့ရောဂါ မဟုတ်မှန်းသိရလို့ စိတ်သက်သာရာရခဲ့တယ်။'],['名誉にかかわる問題なので、告訴しようと思う。','ဂုဏ်သိက္ခာနဲ့ဆိုင်တဲ့ ပြဿနာမို့ တရားစွဲဖို့ စဉ်းစားနေတယ်။']] },
+      { n:'10', u:'U01', g:'worth', p:'～に即して（そくして）', mj:'～に従って、～に当てはめて', mm:'~အတိုင်း・~နှင့် ကိုက်ညီစွာ', c:'名詞（具体例・実態・体験・法律）', nt:'လက်တွေ့အခြေအနေ/ဥပဒေ/ကိုယ်တွေ့အတွေ့အကြုံနှင့် မကွဲလွဲဘဲ ကိုက်ညီစွာ လုပ်ဆောင်/ရှင်းပြခြင်း။', ex:[['「具体例に即してご説明いたします」','“ဥပမာတွေအတိုင်း ရှင်းပြပေးပါမယ်။”'],['教育問題に関しては、実態に即した現場の対応が望まれる。','ပညာရေးပြဿနာမှာ အမှန်တကယ်အခြေအနေနဲ့ ကိုက်ညီတဲ့ တုံ့ပြန်မှုကို မျှော်လင့်တယ်။']] },
+      { n:'32', u:'U03', g:'worth', p:'～かい（甲斐）がある／ない', mj:'努力が報われてよかった ／ 報われず残念', mm:'~ရကျိုးနပ်တယ် ／ ~ရကျိုးမနပ်ဘူး (အကျိုးမရှိ)', c:'名詞＋の ／ 動詞のタ形', nt:'「やりがい」(လုပ်ရကျိုးနပ်) / 「生きがい」(အသက်ရှင်ရကျိုးနပ်) ဟူ၍ နာမ်ပေါင်းသုံးနိုင်။', ex:[['大きな大会で入賞できた。1年間努力したかいがあった。','ပြိုင်ပွဲကြီးမှာ ဆုရခဲ့တယ်။ တစ်နှစ်လုံး ကြိုးစားခဲ့ရကျိုး နပ်ခဲ့တယ်။'],['6時間に及ぶ手術のかいもなく、祖父は3日後に亡くなった。','၆ နာရီကြာ ခွဲစိတ်ကုသမှု အကျိုးမရှိဘဲ အဖိုး ၃ ရက်အကြာမှာ ကွယ်လွန်သွားတယ်။']] },
+      { n:'60', u:'U05', g:'worth', p:'～にたえる（堪える）', mj:'十分～する価値がある', mm:'လုံလောက်စွာ ~ထိုက်တဲ့ တန်ဖိုးရှိတယ်', c:'名詞 ／ 動詞の辞書形（鑑賞・評価・実用）', nt:'အနုပညာ/လက်ရာ/ပစ္စည်းတစ်ခု ခံစား・အကဲဖြတ်・လက်တွေ့အသုံးချရန် လုံလောက်သော အရည်အသွေးရှိခြင်း။', ex:[['最近は大人の鑑賞にたえるドラマが少なくなった。','မကြာသေးမီက လူကြီးတွေ ကြည့်ရှုခံစားထိုက်တဲ့ ဒရာမာတွေ နည်းလာတယ်။'],['これは試作品で、まだ実用にたえる段階ではない。','ဒါက စမ်းသပ်ပစ္စည်းမို့ လက်တွေ့သုံးစွဲလို့ရတဲ့ အဆင့် မရောက်သေးဘူး။']] },
+      { n:'66', u:'U06', g:'worth', p:'～なりに／～なりの', mj:'～にふさわしく、～相応に', mm:'~နှင့် ထိုက်တန်သလို・~နှင့် လျော်ညီစွာ', c:'名詞 ／ 動詞普通体 ／【イ形・ナ形】辞書形', nt:'အဆင့်အတန်း/အခြေအနေအလိုက် (それなりに・私なりに・あればあるなりに)။', ex:[['値段の高いものはそれなりに品質がいい。','ဈေးမြင့်တဲ့ ပစ္စည်းတွေက ဈေးနှုန်းနဲ့ လျော်ညီစွာ အရည်အသွေး ကောင်းတယ်။'],['子どもには子どもなりの世界がある。','ကလေးတွေမှာ ကလေးတွေအဆင့်နဲ့ ထိုက်တန်တဲ့ ကိုယ်ပိုင်ကမ္ဘာ ရှိတယ်။']] },
+      { n:'70', u:'U06', g:'worth', p:'～に足る（たる）', mj:'～する価値が十分にある（＝～に値する・書き言葉）', mm:'~လုပ်ရန် တန်ဖိုးလုံလောက်စွာရှိသည် (ထိုက်တန်)', c:'名詞 ／ 動詞の辞書形（信頼・信用・称賛・耳を傾ける）', nt:'「取るに足りない」= ဂရုစိုက်စရာတောင်မဟုတ် (အသေးအမွှား)။', ex:[['彼が信頼に足る人物であることは、私が保証します。','သူဟာ ယုံကြည်ထိုက်တဲ့ လူတစ်ယောက်ဖြစ်ကြောင်း ကျွန်တော် အာမခံပါတယ်။'],['障害を克服して社会復帰した彼の姿は、称賛に足るものだ。','အတားအဆီးတွေကျော်လွှားပြီး လူ့အသိုင်းအဝိုင်းထဲ ပြန်ဝင်လာတဲ့ သူ့ပုံစံက ချီးမွမ်းထိုက်တယ်။']] },
+      { n:'106', u:'U08', g:'worth', p:'～たる（もの）', mj:'～の立場にある者は→義務、当然', mm:'~ရဲ့ ရပ်တည်ချက်မှာ ရှိသူက (တာဝန်・သဘာဝကျ)', c:'資格・身分・立場を表す名詞（学生・政治家・社会人）', nt:'ဂုဏ်သိက္ခာ/ရာထူးရှိသူအနေဖြင့် လိုက်နာသင့်သော တာဝန်ကို အလေးအနက်ပြောသည်။', ex:[['政治家たるものは自らの発言に責任を負わなければならない。','နိုင်ငံရေးသမားဖြစ်သူက ကိုယ့်စကားအတွက် တာဝန်ယူရမယ်။'],['社会人たるもの、自分の健康管理は自分ですべきだ。','လူ့အဖွဲ့အစည်းထဲက လူကြီးဆိုတာ ကိုယ့်ကျန်းမာရေးကို ကိုယ်တိုင် စီမံသင့်တယ်။']] },
+      { n:'116', u:'U09', g:'worth', p:'～あるまじき', mj:'決してあってはならない', mm:'ဘယ်တော့မှ ရှိမနေသင့်ဘူး (ရာထူး/အဆင့်နဲ့မလျော်)', c:'立場を表す名詞＋に ／ として＋あるまじき＋名詞', nt:'「～たるもの」(#106) ၏ ဆန့်ကျင်ဘက်။ ကျောင်းသား・မိဘ・ခေါင်းဆောင် လုံးဝမလုပ်သင့်သော လုပ်ရပ်။', ex:[['カンニングするなど、学生にあるまじき行為だ。','စာကူးခိုးတာမျိုးက ကျောင်းသားမှာ မရှိသင့်တဲ့ အပြုအမူပဲ။'],['子どもを虐待して殺すとは、まったく親にあるまじきことだ。','ကလေးကို နှိပ်စက်ပြီးသတ်တာ မိဘမှာ လုံးဝမရှိသင့်တဲ့ အရာပဲ။']] },
+      { n:'118', u:'U09', g:'worth', p:'～べくして', mj:'そうなったのは当然だ', mm:'ဒီလိုဖြစ်သင့်လို့ ဖြစ်လာတာ (သဘာဝကျ)', c:'動詞辞書形＋べくして＋同じ動詞', nt:'「起こるべくして起こった」「出会うべくして出会った」「負けるべくして負けた」။', ex:[['飲酒運転なら、事故は起こるべくして起こったと言えるだろう。','အရက်သောက်မောင်းတာဆိုရင် မတော်တဆမှုက ဖြစ်သင့်လို့ ဖြစ်တာလို့ ပြောနိုင်မယ်။'],['「二人は出会うべくして出会ったんだね。運命の人だったんだね」','“နှစ်ယောက်လုံး တွေ့ရမယ့်သူတွေမို့ တွေ့ခဲ့တာပေါ့။ ကံကြမ္မာလူတွေ ဖြစ်ခဲ့တာပေါ့။”']] },
+      { n:'120-IX', u:'U09', g:'worth', p:'～しかるべき（だ）', mj:'～して／であって当然だ', mm:'~သင့်တော်လျော်ကန်တယ်・~ဖြစ်သင့်တယ်', c:'【動・イ形】テ形 ／【名・ナ形】であって＋しかるべき', nt:'「しかるべき立場 / 手続き」= သင့်တော်သော ရာထူး / လုပ်ထုံးလုပ်နည်း။', ex:[['大学生ならこのくらいの専門書は読めてしかるべきだ。','တက္ကသိုလ်ကျောင်းသားဆိုရင် ဒီလောက်အထူးပြုစာအုပ်ကို ဖတ်နိုင်သင့်တယ်။'],['食品は100%安全であってしかるべきだと考える。','အစားအစာဟာ ၁၀၀% လုံခြုံတာ ဖြစ်သင့်တယ်လို့ ယူဆတယ်။']] },
+
+      // =======================================================================
+      // 10. APPEARANCE / METAPHOR / TENDENCY (9 items)
+      // =======================================================================
+      { n:'41', u:'U04', g:'appearance', p:'～きらいがある', mj:'(－)の傾向がある', mm:'~တတ်တဲ့ (မကောင်းသော) အလေ့အထ・သဘောထားရှိတယ်', c:'名詞＋の ／ 動詞の【辞書形・ナイ形】', nt:'မကောင်းသော အကျင့်/ဦးတည်ချက် (考えない・理想論過ぎる・女性蔑視) တွင်သာ သုံးသည်။', ex:[['田中さんはよく考えないで行動するきらいがある。','တာနာကာဆန်းက သေချာမစဉ်းစားဘဲ လုပ်ဆောင်တတ်တဲ့ အလေ့အထ ရှိတယ်။'],['彼女の意見は、常に理想論過ぎるきらいがあった。','သူမရဲ့ အမြင်က အမြဲ စံပြအယူအဆ လွန်ကဲတတ်တဲ့ အလေ့အထ ရှိခဲ့တယ်။']] },
+      { n:'58', u:'U05', g:'appearance', p:'～ともなく／～ともなしに', mj:'①意識せずにぼんやりと ②はっきりわからないが', mm:'①ရည်ရွယ်ချက်မရှိဘဲ တွေတွေဝေဝေ ②ဘယ်က/ဘယ်သူမှန်း မသိဘဲ', c:'①動詞辞書形（見る・聞く・考える） ②疑問詞(＋助詞)', nt:'① 見るともなく見る ② どこからともなく / だれにともなく။', ex:[['見るともなくテレビを見ていると、突然友達の顔が出てきた。','ရည်ရွယ်ချက်မရှိဘဲ တီဗီကြည့်နေတုန်း သူငယ်ချင်းမျက်နှာ ပေါ်လာတယ်။'],['どこからともなく笛の音が聞こえてきた。','ဘယ်ကမှန်းမသိဘဲ ပုလွေသံ ကြားလာတယ်။']] },
+      { n:'59', u:'U05', g:'appearance', p:'～ごとく／～ごとき／～ごとし', mj:'①～のように／ような／ようだ ②～なんか（軽視・謙遜）', mm:'①~ကဲ့သို့・~သလိုပဲ (စာရေး) ②~လိုလူမျိုးက (အထင်သေး・နှိမ့်ချ)', c:'①名詞＋の ／ 動普通体(＋かの/が) ②名詞（おまえ・私）', nt:'ごとく(副詞) / ごとき＋名詞 / ごとし(文末・ことわざ: 光陰矢のごとし)။', ex:[['村全体が眠っているかのごとく静かだった。','ရွာတစ်ရွာလုံး အိပ်ပျော်နေသလိုပဲ တိတ်ဆိတ်နေခဲ့တယ်။'],['「私ごときがこのような立派な賞をいただき、恐縮しております」','“ကျွန်ုပ်လို လူမျိုးက ဒီလိုဆုရရှိတာ အလွန် ရှက်ကြောက်ပါတယ်။”']] },
+      { n:'67', u:'U06', g:'appearance', p:'～ばかりだ／に／の', mj:'①程度の高さを表す比喩 ②準備が完了しあとは～するだけ', mm:'①~လောက်အောင် (ဥပမာတင်စား) ②~လုပ်ရုံပဲ ကျန်တော့တယ်', c:'動詞の辞書形（輝く・目を見張る・待つ・焼く）', nt:'① 輝くばかりの美しさ ② 出発の準備は終わった、あとは待つばかりだ။', ex:[['高木さんの上達ぶりは目を見張るばかりだ。','တာကာဂိဆန်းရဲ့ တိုးတက်လာပုံက မျက်လုံးပြူးလောက်အောင်ပဲ။'],['出発の準備はすべて終わった。後は迎えの車が来るのを待つばかりだ。','ထွက်ခွာဖို့ ပြင်ဆင်မှုအားလုံး ပြီးပြီ။ လာကြိုမယ့်ကား စောင့်ရုံပဲ။']] },
+      { n:'68', u:'U06', g:'appearance', p:'～んばかりだ／に／の', mj:'まるで～しそうな様子だ、今にも～しそうだ', mm:'ခုချက်ချင်း ~လုပ်တော့မယ့်အလား', c:'動詞のナイ形（※する＋ん→せん）', nt:'တကယ်မဖြစ်သေးသော်လည်း ဖြစ်လုနီးပါး ပြင်းထန်သော ပုံစံ (言わんばかり・割れんばかりの拍手)။', ex:[['彼女は早く帰れと言わんばかりの顔で私をにらみつけた。','သူမက အမြန်ပြန်ပါလို့ ပြောတော့မယ့်အလား မျက်နှာနဲ့ စူးစိုက်ကြည့်တယ်။'],['歌が終わると、会場は割れんばかりの拍手に包まれた。','သီချင်းပြီးသွားတော့ ခန်းမက ပေါက်ကွဲတော့မယ့်အလား လက်ခုပ်သံတွေနဲ့ ပြည့်သွားတယ်။']] },
+      { n:'69', u:'U06', g:'appearance', p:'～とばかりに', mj:'実際には言わないが、そのような様子・態度で', mm:'~လို့ ပြောသလိုမျိုး ဟန်ပန်・အပြုအမူနဲ့', c:'普通体 ／ 動詞の命令形（泣け・早くしろ）', nt:'ပါးစပ်က ထုတ်မပြောသော်လည်း အပြုအမူက ထိုအတိုင်းပြောနေသကဲ့သို့ ဖြစ်ခြင်း။', ex:[['彼は私の話が退屈だとばかりにあくびをした。','သူက ကျွန်တော့်စကား ငြီးငွေ့စရာလို့ ပြောသလိုမျိုး သမ်းလိုက်တယ်။'],['話し合いの最中なのに、自分には関係ないとばかりに出て行った。','ဆွေးနွေးနေတုန်း သူနဲ့မဆိုင်ဘူးလို့ ပြောသလိုမျိုး ထွက်သွားတယ်။']] },
+      { n:'74', u:'U06', g:'appearance', p:'～めく', mj:'～らしい様子だ', mm:'~ဆန်လာတယ်・~လိုလို ဟန်ပန်ရှိတယ်', c:'名詞 ／ 擬態語（春・皮肉・自信・冗談・きら・とき）', nt:'「春めく」「皮肉めいた言い方」「冗談めかす」။ 動詞: きらめく・ゆらめく・ときめく။', ex:[['3月になり、ようやく春めいて参りました。','မတ်လရောက်လာပြီး နွေဦးရာသီဆန်လာပါပြီ။'],['先生にほめられ、自信めいたものがわいてきた。','ဆရာက ချီးမွမ်းလို့ ကိုယ့်ကိုယ်ကို ယုံကြည်မှုလိုလို ပေါ်လာတယ်။']] },
+      { n:'114', u:'U09', g:'appearance', p:'～ぶる', mj:'～のようにふるまう（(－)の表現）', mm:'~လို ဟန်ဆောင်ပြုမူသည် (မကောင်းသောအမြင်)', c:'名詞 ／【イ形・ナ形】語幹（大人・上品・深刻・偉）', nt:'တကယ်မဟုတ်ဘဲ ဟန်လုပ်ပြခြင်း (大人ぶる・偉ぶる=ကြီးကျယ်ဟန်ပြ)။', ex:[['大学生になった彼女は急に大人ぶって私に説教した。','တက္ကသိုလ်ကျောင်းသူဖြစ်လာတဲ့ သူမက ရုတ်တရက် လူကြီးလုပ်ပြီး တရားဟောတယ်။'],['野村氏は大会社の社長だが、偉ぶったところのない気さくな人物だ。','မစ္စတာနိုမူရာက ဥက္ကဋ္ဌဖြစ်ပေမယ့် ကြီးကျယ်ဟန်ပြတာမရှိတဲ့ ဖော်ရွေသူပဲ။']] },
+      { n:'119', u:'U09', g:'appearance', p:'「～ん」を使った表現（～んとする・～んがため）', mj:'意志を表す文語的表現（～ようとする／～ために）', mm:'~ဖို့ ကြံရွယ်နေ (~ようとする)・~ရန်အတွက် (စာပေဆန်)', c:'動詞のナイ形＋ん（※する→せん）', nt:'言わんとする(ပြောလိုသော) / 旅立たんとしている(ထွက်ခွာတော့မည်) / 生きんがため / あらん限り(ရှိသမျှ)။', ex:[['この論文は、筆者の言わんとする（＝言おうとする）ことはわかる。','ဒီစာတမ်းက ရေးသူပြောလိုတာကို နားလည်တယ်။'],['ロケットは今まさに火星に向けて旅立たんとしている。','ဒုံးပျံက အခုပဲ အင်္ဂါဂြိုဟ်ဆီ ထွက်ခွာတော့မယ်ဆိုပြီး ပြင်ဆင်နေတယ်။']] },
+
+      // =======================================================================
+      // 11. REASON / EXCUSE / PURPOSE (10 items)
+      // =======================================================================
+      { n:'3', u:'U01', g:'reason', p:'～ばこそ', mj:'～だからこそ（他の理由ではない・書き言葉）', mm:'~ဖြစ်လို့သာ (တခြားအကြောင်းရင်း မဟုတ်ဘူး)', c:'【動・イ形】仮定形 ／【名・ナ形】であれば（※あったればこそ）', nt:'တခြားအကြောင်းကြောင့်မဟုတ်ဘဲ ထိုအကြောင်းရင်းကြောင့်သာ ဖြစ်ကြောင်း အလေးပေးသည်။', ex:[['親は子どものためを思えばこそ厳しく叱るのだ。','မိဘတွေက ကလေးအတွက် စဉ်းစားလို့သာ တင်းတင်းကျပ်ကျပ် ဆူတာပါ။'],['「こんなことまで話すのは、あなたを信用していればこそです」','“ဒီလိုအထိ ပြောတာက ခင်ဗျားကို ယုံကြည်လို့သာပါ။”']] },
+      { n:'46', u:'U04', g:'reason', p:'～ではあるまいし（～じゃあるまいし）', mj:'～ではないのだから（主張・非難・忠告・話し言葉）', mm:'~မှ မဟုတ်တာပဲ (ဝေဖန်・အကြံပေး・စကားပြော)', c:'名詞（神様・子ども・パーティー・～ん）', nt:'A မဟုတ်ဘဲနဲ့ ဘာလို့ဒီလိုလုပ်/ပြောနေတာလဲဟု ဝေဖန်・အကြံပေးရာတွင် သုံးသည်။', ex:[['「神様ではあるまいし、そんな先のことはわかりません」','“ဘုရားသခင်မှ မဟုတ်တာပဲ၊ အနာဂတ်ကိစ္စတွေ မသိနိုင်ပါဘူး။”'],['「そんな派手なかっこうはやめなさいよ。パーティーじゃあるまいし」','“အဲဒီလို ဆန်းဆန်းပြားပြား မဝတ်ပါနဲ့။ ပါတီပွဲမှ မဟုတ်တာပဲ။”']] },
+      { n:'51', u:'U04', g:'reason', p:'～ゆえ（に／の）', mj:'～ために（理由・書き言葉）', mm:'~ကြောင့်・~ဖြစ်တဲ့အတွက် (စာရေး)', c:'名詞 ／ 名詞修飾形 ／【名・ナ形】＋であるが', nt:'တရားဝင်စာရေးသားမှုတွင် သုံးသော အကြောင်းရင်းပြပုံစံ။ 「～ゆえの＋名詞」= ~ကြောင့်ဖြစ်သော။', ex:[['「あなたの国にも、外国人であるがゆえの差別はありませんか」','“သင့်နိုင်ငံမှာလည်း နိုင်ငံခြားသားဖြစ်တာကြောင့် ခွဲခြားဆက်ဆံမှု မရှိဘူးလား။”'],['日本は資源が乏しいゆえに、加工貿易が発達した。','ဂျပန်က သယံဇာတ ရှားပါးတာကြောင့် ပြုပြင်ထုတ်လုပ်ကုန်သွယ်ရေး ဖွံ့ဖြိုးလာခဲ့တယ်။']] },
+      { n:'72', u:'U06', g:'reason', p:'～とあって／～とあれば', mj:'特別な状況なので ／ 特別な状況なら→普通と違う状況', mm:'~ဆိုတဲ့ အထူးအခြေအနေဖြစ်လို့ ／ ဖြစ်မယ်ဆိုရင်', c:'名詞 ／ 普通体（※ナ形現在の「だ」省略可）', nt:'とあって=အကြောင်းရင်း(ဖြစ်လို့) / とあれば=အခြေအနေ(ဆိုရင် ဘာမဆိုလုပ်မယ်) / とあっては=ငြင်းမရ။', ex:[['夏休みとあって、プールは朝から子どもたちでいっぱいだ。','နွေရာသီကျောင်းပိတ်ရက်ဖြစ်လို့ ရေကူးကန်မှာ မနက်ကတည်းက ကလေးတွေပြည့်နေတယ်။'],['親は子どものためとあれば、多少のお金は惜しまないものだ。','မိဘတွေက သားသမီးအတွက်ဆိုရင် ပိုက်ဆံအနည်းငယ်ကို မနှမြောတတ်ကြဘူး။']] },
+      { n:'91', u:'U07', g:'reason', p:'～ての＋名詞（～てのことだ）', mj:'①～して行う行為 ②～の理由・目的 ③～した上での', mm:'①~ပြီးလုပ်သော ②~လို့ပဲ (ရည်ရွယ်ချက်) ③~ပြီးနောက်မှသာ', c:'動詞のテ形＋の＋名詞', nt:'① 連れての来日 ② 将来を思ってのことだ ③ 見てのお楽しみ / 試してみての結論။', ex:[['親が子どもに厳しくするのは、子どもの将来を思ってのことだ。','မိဘတွေ ကလေးကို တင်းကျပ်တာက ကလေးအနာဂတ်ကို စဉ်းစားလို့ပဲ။'],['「何が入ってるの」「それは見てのお楽しみ」','“ဘာထည့်ထားတာလဲ။” “အဲဒါက ကြည့်ပြီးမှ ပျော်ရွှင်ရမှာပေါ့။”']] },
+      { n:'99', u:'U08', g:'reason', p:'～べく', mj:'～するために（目的・書き言葉）', mm:'~ရန်အတွက် (ရည်ရွယ်ချက်・စာရေး)', c:'動詞の辞書形（※する→するべく／すべく）', nt:'သတင်းစာ/စာပေတွင် ရည်ရွယ်ချက် (ために) ကို ကျစ်လစ်စွာ ဖော်ပြသည်။', ex:[['首相は首脳会議に出席するべく、午後6時に成田を発った。','ဝန်ကြီးချုပ်က ထိပ်သီးအစည်းအဝေးတက်ဖို့ ညနေ ၆ နာရီမှာ နာရီတာက ထွက်ခွာခဲ့တယ်။'],['会社の赤字を減らすべく、社員たちは必死に働いた。','ကုမ္ပဏီအရှုံး လျှော့ချဖို့ ဝန်ထမ်းတွေ အသည်းအသန် အလုပ်လုပ်ခဲ့ကြတယ်။']] },
+      { n:'109', u:'U09', g:'reason', p:'～てまえ', mj:'～なので、体裁・メンツのためにやむを得ず', mm:'~ဖြစ်တဲ့အတွက် မျက်နှာ/ဂုဏ်သိက္ခာကြောင့် မလွှဲသာဘဲ', c:'名詞＋の ／ 動詞の名詞修飾形', nt:'သူများရှေ့ မျက်နှာမပျက်အောင် (子どものてまえ) သို့မဟုတ် ပြောထားပြီးသားစကားကြောင့် (言ったてまえ)။', ex:[['「絶対やる」と言ったてまえ、途中でやめるわけにはいかない。','“လုံးဝလုပ်မယ်” လို့ ပြောခဲ့တဲ့အတွက် တစ်ဝက်တစ်ပျက်မှာ ရပ်လို့မရဘူး။'],['先輩にごちそうになったてまえ、まずかったとは言えなかった。','စီနီယာကျွေးထားတာမို့ အရသာမကောင်းဘူးလို့ မပြောနိုင်ခဲ့ဘူး။']] },
+      { n:'110', u:'U09', g:'reason', p:'～をいいことに', mj:'～を都合のいい口実として→(－)のことをする', mm:'~ကို အခွင့်ကောင်းယူပြီး (မကောင်းတာလုပ်)', c:'名詞（または 普通体＋のをいいことに）', nt:'သူများအားနည်းချက်/သဘောကောင်းမှုကို အခွင့်ကောင်းယူ၍ မကောင်းသောအရာ လုပ်ခြင်း။', ex:[['先生が優しいのをいいことに、子どもたちは授業中もふざけてばかりだ。','ဆရာသဘောကောင်းတာကို အခွင့်ကောင်းယူပြီး ကလေးတွေ စာသင်ချိန်မှာ ဆော့နေကြတယ်။'],['相手が無知なのをいいことに金をだまし取るなんて、ひどい人だ。','တစ်ဖက်လူ မသိနားမလည်တာကို အခွင့်ကောင်းယူပြီး ငွေလိမ်ယူတာ ရက်စက်တယ်။']] },
+      { n:'111', u:'U09', g:'reason', p:'～にかこつけて', mj:'本来は無関係なことを理由にして→したいことをする', mm:'~ကို ဗန်းပြ・အကြောင်းပြပြီး (ကိုယ်လုပ်ချင်တာလုပ်)', c:'名詞（仕事・病気・見舞い・出張）', nt:'「をいいことに」က အခွင့်ကောင်းယူခြင်း၊ 「にかこつけて」က မဆိုင်သောအရာကို ဗန်းပြအကြောင်းပြခြင်း။', ex:[['父は毎週仕事にかこつけてゴルフに行っている。','ဖခင်က အပတ်တိုင်း အလုပ်ကို အကြောင်းပြပြီး ဂေါက်ရိုက်သွားနေတယ်။'],['東京出張にかこつけて、ディズニーランドへ行くことにした。','တိုကျိုအလုပ်ခရီးစဉ်ကို အကြောင်းပြပြီး ဒစ်စနီးလန်းသွားဖို့ ဆုံးဖြတ်လိုက်တယ်။']] },
+      { n:'112', u:'U09', g:'reason', p:'～まぎれに（紛れに）', mj:'～のあまり→何かをする', mm:'~လွန်ကဲလို့ (စိတ်မထိန်းနိုင်ဘဲ တစ်ခုခုလုပ်မိ)', c:'イ形容詞語幹（苦し・悔し）／ 名詞（腹立ち・どさくさ）', nt:'苦しまぎれに / 悔し紛れに / 腹立ちまぎれに / どさくさまぎれに (ရှုပ်ရှက်ခတ်နေတုန်း)။', ex:[['親に叱られ、悔し紛れにドアを蹴飛ばした。','မိဘဆူခံရပြီး စိတ်နာလွန်းလို့ တံခါးကို ကန်ချလိုက်တယ်။'],['注意された男が、腹立ちまぎれに相手をなぐって逮捕された。','သတိပေးခံရတဲ့လူက ဒေါသထွက်လွန်းလို့ တစ်ဖက်လူကို ထိုးမိပြီး ဖမ်းဆီးခံရတယ်။']] },
+
+      // =======================================================================
+      // 12. RESULT / ENDING / LIMIT (9 items)
+      // =======================================================================
+      { n:'36', u:'U03', g:'result', p:'～に至る／至るまで／至って（は・も）', mj:'最終的に～という段階になる、範囲が～まで達する', mm:'နောက်ဆုံး ~အဆင့်ထိရောက်・~အထိ ကျယ်ပြန့်', c:'名詞 ／ 動詞の辞書形', nt:'に至る(အဆင့်ရောက်) / に至るまで(အသေးစိတ်အထိအကုန်) / に至って(ထိုအဆင့်ရောက်မှ)။', ex:[['現金はもちろん、冷蔵庫の中身に至るまで全部取られた。','ငွေသားတင်မက ရေခဲသေတ္တာထဲက ပစ္စည်းတွေအထိ အကုန်ယူသွားခံရတယ်။'],['死亡事故が起こるに至って、やっと交差点に信号が取り付けられた。','သေဆုံးမှုဖြစ်ပွားတဲ့အဆင့်ထိရောက်မှ အဲဒီလမ်းဆုံမှာ မီးပွိုင့်တပ်ဆင်ပေးခဲ့တယ်။']] },
+      { n:'44', u:'U04', g:'result', p:'～ば／たらそれまでだ', mj:'それで終わりだ、どうしようもない', mm:'~ရင် အဲဒီမှာ ပြီးပြီ (ဘာမှမတတ်နိုင်တော့ဘူး)', c:'動詞仮定形＋ば ／ 動詞タ形＋ら', nt:'「～が最後」(#77) နှင့် ဆင်တူပြီး တစ်ချက်မှား/ဖြစ်သွားရုံဖြင့် အားလုံးပြီးဆုံးသွားကြောင်း ပြသည်။', ex:[['人間、死んでしまえばそれまでだ。今のうちにやりたいことをやっておこう。','လူသားဆိုတာ သေသွားရင် အဲဒီမှာပြီးပြီ။ အခုအချိန်မှာ လုပ်ချင်တာ လုပ်ထားကြစို့။'],['100メートル競走では、スタートを失敗したらそれまでだ。','မီတာ ၁၀၀ ပြေးပွဲမှာ စတင်ပြေးတာ မှားသွားရင် အဲဒီမှာပဲ ပြီးပြီ။']] },
+      { n:'54', u:'U05', g:'result', p:'～しまつだ（始末だ）', mj:'いろいろあったが、～という悪い結果になった', mm:'နောက်ဆုံး ~ဆိုတဲ့ အဖြစ်ဆိုးနဲ့ အဆုံးသတ်ရတယ်', c:'動詞の名詞修飾形 ／ この・その・あの', nt:'မကောင်းသောအခြေအနေ ဆက်တိုက်ဖြစ်ပြီး အဆိုးဆုံးရလဒ် ဖြစ်သွားခြင်း (あげく…しまつだ)။', ex:[['彼はさんざん借金をしたあげく、ついには人の金まで盗むしまつだ。','သူက အကြွေးတွေတင်ပြီး နောက်ဆုံး သူများပိုက်ဆံတောင် ခိုးရတဲ့အဖြစ်ဆိုး ဖြစ်ကုန်တယ်။'],['（わがままな子どもを見て）「甘やかすからこのしまつだ」','(ဆိုးသွမ်းတဲ့ကလေးကိုကြည့်ရင်း) “အလိုလိုက်ထားလို့ ဒီအဖြစ်မျိုး ဖြစ်ရတာပဲ။”']] },
+      { n:'76', u:'U06', g:'result', p:'～を限りに（かぎりに）', mj:'①～を最後として ②～の限界まで', mm:'①~ကို နောက်ဆုံးထားပြီး ②~ရဲ့ အကန့်အသတ်အထိ', c:'名詞（①今日・今シーズン ②声・力）', nt:'① 今日を限りにやめる (「をもって」#78 နှင့်တူ) ② 声を限りに叫ぶ (အသံကုန်အော်)။', ex:[['今日を限りに酒もタバコもやめることにした。','ဒီနေ့ကို နောက်ဆုံးထားပြီး အရက်ရော ဆေးလိပ်ပါ ဖြတ်ဖို့ ဆုံးဖြတ်ခဲ့တယ်။'],['「助けてー」と、彼女は声を限りに叫んだ。','“ကယ်ပါဦး” ဆိုပြီး သူမက အသံကုန်အောင် အော်ခဲ့တယ်။']] },
+      { n:'77', u:'U06', g:'result', p:'～が最後（がさいご）', mj:'いったん～たら（もうどうしようもない）', mm:'တစ်ကြိမ် ~မိပြီဆိုရင် (ဘာမှမတတ်နိုင်တော့ဘူး)', c:'動詞のタ形（読み出した・握った・逃した）', nt:'「～ばそれまでだ」(#44) နှင့် တူပြီး တစ်ခါဖြစ်လိုက်တာနဲ့ ရပ်မရ/ပြန်ပြင်မရတော့ကြောင်း ပြသည်။', ex:[['この漫画は面白い。読み出したが最後、やめられない。','ဒီမန်ဂါ စိတ်ဝင်စားဖို့ကောင်းတယ်။ စဖတ်မိပြီဆိုရင် ရပ်လို့မရတော့ဘူး။'],['このチャンスを逃したが最後、もう二度とチャンスは訪れまい。','ဒီအခွင့်အလမ်း လက်လွှတ်ရင် နောက်တစ်ကြိမ် ထပ်မလာတော့ဘူး။']] },
+      { n:'78', u:'U07', g:'result', p:'～をもって（～をもちまして）', mj:'①終了・区切りを示す ②手段・方法（～で）', mm:'①~နဲ့ အဆုံးသတ်ပြီး ②~ဖြင့်・~ကို အသုံးပြု၍ (တရားဝင်)', c:'名詞（①本日・今月いっぱい ②書面・身・誠意）', nt:'① 本日をもって退職 ② 書面をもって連絡 / 身をもって味わう / 実力をもってすれば။', ex:[['「これをもちまして卒業式を終了いたします」','“ဒီနဲ့အတူ ဘွဲ့နှင်းသဘင်ကို အဆုံးသတ်ပါသည်။”'],['結果は書面をもって連絡いたします。','ရလဒ်ကို စာတမ်းဖြင့် အကြောင်းကြားပါမည်။']] },
+      { n:'85', u:'U07', g:'result', p:'～はめになる（羽目になる）', mj:'～という困った状況になる', mm:'~ဆိုတဲ့ ဒုက္ခရောက်ရတဲ့ အခြေအနေ ဖြစ်သွားတယ်', c:'動詞の辞書形（足止めされる・払う・やる・泣く）', nt:'「しまつだ」(#54) က သူများကိုဝေဖန်တာများပြီး 「はめになる」က ကိုယ်တိုင်ဒုက္ခအခြေအနေ ကြုံရခြင်း။', ex:[['台風が来て、1週間も足止めされるはめになった。','မုန်တိုင်းလာလို့ တစ်ပတ်လုံး ပိတ်မိနေရတဲ့ အခြေအနေ ဖြစ်ခဲ့တယ်။'],['会議で私の提案が通り、リーダーをやるはめになってしまった。','အစည်းအဝေးမှာ ကျွန်တော့်အဆိုပြုချက် အတည်ပြုခံရလို့ ခေါင်းဆောင်လုပ်ရတဲ့အခြေအနေ ဖြစ်သွားတယ်။']] },
+      { n:'113', u:'U09', g:'result', p:'～ずじまい', mj:'～しないで終わってしまった', mm:'~မလုပ်ဖြစ်လိုက်ဘဲ ပြီးသွားခဲ့တယ်', c:'動詞のナイ形＋ずじまい（する→せずじまい）', nt:'လုပ်ချင်/လုပ်သင့်ခဲ့သော်လည်း အကြောင်းအမျိုးမျိုးကြောင့် နောက်ဆုံး မလုပ်လိုက်ရဘဲ ပြီးသွားခြင်း။', ex:[['あの映画はぜひ見たいと思っていたのだが、結局見ずじまいだった。','ဟိုရုပ်ရှင် ကြည့်ချင်ခဲ့ပေမယ့် နောက်ဆုံး မကြည့်လိုက်ရဘဲ ကျန်ခဲ့တယ်။'],['釈明の記者会見が開かれたが、社長は謝罪の言葉は言わずじまいだった。','သတင်းစာရှင်းလင်းပွဲလုပ်ပေမယ့် ဥက္ကဋ္ဌက တောင်းပန်စကား မပြောဘဲ ပြီးသွားတယ်။']] },
+      { n:'120-I', u:'U09', g:'result', p:'～後を絶たない（あとをたたない）', mj:'(－)のことが次々と起こってなくならない', mm:'(မကောင်းတာတွေ) ဆက်တိုက်ဖြစ်နေပြီး မပျောက်ကွယ်ဘူး', c:'名詞＋は／が', nt:'မကောင်းသော ဖြစ်ရပ် (飲酒運転・不法投棄・事故) များ ဆက်တိုက်ဖြစ်ပွားနေ၍ မရပ်တန့်နိုင်ခြင်း။', ex:[['罰則が強化されたにもかかわらず、飲酒運転は後を絶たない。','ပြစ်ဒဏ်တင်းကျပ်လာပေမယ့် အရက်သောက်မောင်းမှုက မပျောက်ကွယ်ဘူး။'],['どんなにパトロールをしても、不法投棄が後を絶たない。','ဘယ်လောက်ကင်းလှည့်ပေမယ့် တရားမဝင် အမှိုက်စွန့်ပစ်တာ မပျောက်ကွယ်ဘူး။']] },
+
+      // =======================================================================
+      // 13. TIME / MOMENT / CHANGE / CONDITION (12 items)
+      // =======================================================================
+      { n:'1', u:'U01', g:'time', p:'～や否や（いなや）／～や', mj:'～するとすぐ', mm:'~လုပ်လိုက်တာနဲ့ ချက်ချင်း', c:'動詞の辞書形', nt:'「～が早いか」(#26) နှင့် ဆင်တူပြီး A ဖြစ်တာနဲ့ ချက်ချင်း B (မမျှော်လင့်/မြန်ဆန်သောအရာ) ဖြစ်သည်။', ex:[['空が暗くなるや否や大粒の雨が降り始めた。','ကောင်းကင်မှောင်လာတာနဲ့ ချက်ချင်း မိုးစက်ကြီးတွေ ရွာချလာတယ်။'],['先生が教室に入るやいなや、学生たちはおしゃべりをやめた。','ဆရာ စာသင်ခန်းထဲဝင်လာတာနဲ့ ကျောင်းသားတွေ စကားပြောရပ်လိုက်တယ်။']] },
+      { n:'15', u:'U02', g:'time', p:'～てからというもの', mj:'～てから前とは違い…だ', mm:'~ပြီးကတည်းက (အရင်နဲ့ကွာခြားပြီး ဆက်ဖြစ်နေ)', c:'動詞のテ形', nt:'အဖြစ်အပျက်တစ်ခုကို အလှည့်အပြောင်းအဖြစ်ထား၍ ထိုအချိန်မှစကာ အခြေအနေလုံးဝပြောင်းလဲသွားခြင်း။', ex:[['日本へ来てからというもの、国にいる友達とは一度も連絡をとっていない。','ဂျပန်ကိုရောက်လာကတည်းက နိုင်ငံကသူငယ်ချင်းတွေနဲ့ တစ်ခါမှ မဆက်သွယ်မိဘူး။'],['ダイエットに成功してからというもの、おしゃれが楽しくてしかたがない。','ကိုယ်အလေးချိန်လျှော့တာ အောင်မြင်ကတည်းက ဝတ်စားဆင်ယင်တာ အရမ်းပျော်နေတယ်။']] },
+      { n:'21', u:'U02', g:'time', p:'～つつある', mj:'今、変化している状態である（書き言葉）', mm:'ယခု ပြောင်းလဲလာနေသည့် အခြေအနေဖြစ်သည် (စာရေး)', c:'動詞のマス形（減る・廃れる・改善される・向上する）', nt:'တဖြည်းဖြည်း ပြောင်းလဲနေဆဲ အခြေအနေ (変化動詞) နှင့်သာ တွဲသုံးသည်။', ex:[['日本では子どもの数が急激に減りつつある。','ဂျပန်မှာ ကလေးအရေအတွက် လျင်မြန်စွာ လျော့နည်းလာနေတယ်။'],['この地域の大気汚染は改善されつつある。','ဒီဒေသရဲ့ လေထုညစ်ညမ်းမှုက တိုးတက်ကောင်းမွန်လာနေတယ်။']] },
+      { n:'22', u:'U02', g:'time', p:'～なり', mj:'～するとすぐに（同じ主語の次の動作）', mm:'~လုပ်လိုက်သည်နှင့် ချက်ချင်း', c:'動詞の辞書形', nt:'A နှင့် B ကတ္တား (Subject) တူရမည်။ B သည် မမျှော်လင့်သော/ရုတ်တရက်လုပ်ရပ် ဖြစ်လေ့ရှိသည်။', ex:[['ジョンさんは納豆を一口食べるなり吐き出してしまった。','ဂျွန်က နတ္တိုကို တစ်လုပ်စားလိုက်တာနဲ့ ချက်ချင်း ပြန်အန်ထုတ်လိုက်တယ်။'],['彼女は恋人の顔を見るなり泣き出した。','သူမက ချစ်သူမျက်နှာကို မြင်တာနဲ့ ငိုထွက်လာတယ်။']] },
+      { n:'26', u:'U02', g:'time', p:'～が早いか', mj:'～とほとんど同時に', mm:'~နှင့် နီးပါး တစ်ပြိုင်နက် (ချက်ချင်း)', c:'動詞の辞書形', nt:'「や否や」ထက် ပိုမြန်ပြီး A ဖြစ်ချိန်နှင့် B ဖြစ်ချိန် မကွာလှဘဲ တစ်ပြိုင်နက်နီးပါး ဖြစ်ပေါ်သည်။', ex:[['終業のチャイムが鳴るが早いか、学生たちは教室を飛び出した。','အတန်းဆင်းခေါင်းလောင်း မြည်တာနဲ့ ကျောင်းသားတွေ ပြေးထွက်သွားတယ်။'],['電車のドアが開くが早いか、乗客は我先にと乗り込んだ。','ရထားတံခါး ပွင့်တာနဲ့ ခရီးသည်တွေ အပြိုင်အဆိုင် တက်ကြတယ်။']] },
+      { n:'50', u:'U04', g:'time', p:'～となると ／ ～ともなると・ともなれば', mj:'～という段階・状況になると（ともなると＝上の段階）', mm:'~ဆိုတဲ့ အဆင့်/အခြေအနေရောက်ရင်', c:'となると：名・普通体 ／ ともなると：名詞', nt:'「ともなると」သည် ပိုမြင့်သောအဆင့်/ရာထူး/အချိန် (5年生・3月・一国の首相) ကို အလေးပေးသည်။', ex:[['彼のことは好きだが、結婚となると考えてしまう。','သူ့ကို ချစ်ပေမယ့် လက်ထပ်ရမယ်ဆိုတဲ့ အဆင့်ရောက်ရင်တော့ ပြန်စဉ်းစားမိတယ်။'],['一国の首相ともなれば、その発言も行動も国を代表するものと見なされる。','နိုင်ငံဝန်ကြီးချုပ်လောက် ဖြစ်လာပြီဆိုရင် ပြောဆိုလုပ်ဆောင်ချက်တွေ နိုင်ငံကို ကိုယ်စားပြုတယ်လို့ သတ်မှတ်ခံရတယ်။']] },
+      { n:'63', u:'U05', g:'time', p:'～いかんで／では／によっては／だ', mj:'～によって／よっては／よる', mm:'~ပေါ်မူတည်ပြီး・~အလိုက်', c:'名詞（成績・仕方・結果・実績）', nt:'「いかんによらず」(#64 မဆိုင်ဘဲ) ၏ ဆန့်ကျင်ဘက်။ ဝါကျအဆုံးတွင် 「～いかんだ」ဟု သုံးသည်။', ex:[['今度の試験の成績いかんで新しいクラスが決まる。','ဒီစာမေးပွဲရလဒ်ပေါ်မူတည်ပြီး အတန်းသစ် သတ်မှတ်ခံရမယ်။'],['交渉の結果いかんによっては、契約の打ち切りもあり得る。','ညှိနှိုင်းမှုရလဒ်ပေါ်မူတည်ရင် စာချုပ်ဖျက်သိမ်းတာလည်း ဖြစ်နိုင်တယ်။']] },
+      { n:'79', u:'U07', g:'time', p:'～にして', mj:'①～だからこそ・～でも ②～の時点で(驚き) ③～であると同時に', mm:'①~မှသာ/~တောင် ②~အချိန်/အသက်မှာ ③~ဖြစ်သလို တစ်ချိန်တည်းမှာ', c:'名詞（ベテラン・25歳・一瞬・女優）', nt:'① 優秀な彼にして3時間 ② 25歳にして社長 / 一瞬にして ③ 女優にして詩人でもある။', ex:[['村山氏は25歳にして、年商1億の会社の社長となった。','မူရာယာမာဆန်းက အသက် ၂၅ နှစ်မှာပင် နှစ်စဉ်ရောင်းအား ယန်းသန်း ၁၀၀ ကုမ္ပဏီဥက္ကဋ္ဌ ဖြစ်လာတယ်။'],['彼女は有名な女優にして詩人でもある。','သူမက နာမည်ကျော်မင်းသမီးဖြစ်သလို ကဗျာဆရာမလည်း ဖြစ်တယ်။']] },
+      { n:'87', u:'U07', g:'time', p:'～にあって（は・も）', mj:'～という特別な状況・事態で', mm:'~ဆိုတဲ့ အထူးအခြေအနေ・ကာလမှာ', c:'名詞（不況下・高度情報化社会・悲惨な状況）', nt:'「～とあって」(#72 အကြောင်းရင်း) နှင့်မတူဘဲ 「～において」ကဲ့သို့ ထူးခြားသော အခြေအနေ/ခေတ်ကာလကို ပြသည်။', ex:[['この不況下にあって、A社はなお大幅な黒字を出している。','ဒီစီးပွားပျက်ကပ်အောက်မှာတောင် A ကုမ္ပဏီ အမြတ်ကြီးမားစွာ ဆက်ရနေတယ်။'],['悲惨な状況にあっても、子どもたちの目は輝いていた。','ဆင်းရဲဒုက္ခရောက်တဲ့ အခြေအနေမှာတောင် ကလေးတွေရဲ့ မျက်လုံးတွေ တောက်ပနေခဲ့တယ်။']] },
+      { n:'88', u:'U07', g:'time', p:'～拍子に（ひょうしに）', mj:'何かをした・起こったとき、その勢いで', mm:'~လိုက်တဲ့အခိုက် အဲဒီအရှိန်နဲ့ (မတော်တဆ)', c:'動詞のタ形（転んだ・振り返った・揺れた）', nt:'လှုပ်ရှားမှုတစ်ခု၏ အရှိန်ကြောင့် မရည်ရွယ်ဘဲ ချက်ချင်းဖြစ်သွားသော မတော်တဆမှုများတွင် သုံးသည်။', ex:[['転んだ拍子にめがねが飛んでしまった。','လဲကျတဲ့အခိုက်မှာ မျက်မှန် လွင့်စင်သွားတယ်။'],['電車が揺れた拍子に隣の人の足を踏んでしまった。','ရထားလှုပ်သွားတဲ့အခိုက် ဘေးလူရဲ့ ခြေထောက်ကို နင်းမိသွားတယ်။']] },
+      { n:'92', u:'U08', g:'time', p:'～たて（の）', mj:'～したばかり', mm:'~ပြီးခါစ (လတ်လတ်ဆတ်ဆတ်)', c:'動詞のマス形（焼き・炊き・揚げ・塗り・洗い・おろし）', nt:'လုပ်ပြီးခါစ အကောင်းဆုံး/လတ်ဆတ်ဆဲ အခြေအနေ။ 「おろしたて」= အသစ်စက်စက် စဝတ်/စသုံးခါစ။', ex:[['てんぷらは揚げたてが一番おいしい。','တန်ပူရာကို ကြော်ပြီးခါစက အကောင်းဆုံးပဲ။'],['初出勤の日は、おろしたてのスーツと靴できめて行った。','ပထမဆုံးအလုပ်ဝင်တဲ့နေ့မှာ အသစ်စက်စက်ဝတ်စုံနဲ့ ဖိနပ်ဝတ်ပြီး သွားခဲ့တယ်။']] },
+      { n:'98', u:'U08', g:'time', p:'～を皮切りに／にして／として', mj:'～を始まりとして→同じようなことが起こる', mm:'~ကို အစပြုပြီး (အလားတူအရာတွေ ဆက်ဖြစ်)', c:'名詞（または タ形＋のを）', nt:'အစဦးတစ်ခုကို အစပြု၍ တစ်ခုပြီးတစ်ခု ဆက်တိုက် ကျယ်ပြန့်ဖြစ်ပေါ်လာခြင်း။', ex:[['この美術展は東京を皮切りに全国各地で行われる。','ဒီပန်းချီပြပွဲကို တိုကျိုကနေ စတင်ပြီး တစ်နိုင်ငံလုံး ကျင်းပမယ်။'],['このドラマ出演を皮切りにして、次々と仕事の依頼が来た。','ဒီဒရာမာ ပါဝင်ရတာကို အစပြုပြီး အလုပ်ခေါ်သူတွေ ဆက်တိုက်လာတယ်။']] },
+
+      // =======================================================================
+      // 14. ABILITY / IMPOSSIBILITY / STRONG ASSERTION (9 items)
+      // =======================================================================
+      { n:'16', u:'U02', g:'assertion', p:'～ないものでもない', mj:'少しは～の可能性がある（＝～ないことはない）', mm:'~လို့မရတာတော့ မဟုတ်ဘူး (ဖြစ်နိုင်ခြေ အနည်းငယ်ရှိ)', c:'動詞のナイ形＋ものでもない', nt:'「～と言えなくもない」နှင့် ဆင်တူပြီး အခြေအနေပေးလျှင် ဖြစ်နိုင်ခြေရှိကြောင်း သွယ်ဝိုက်ပြောသည်။', ex:[['この値段なら、少し無理をすれば買えないものでもない。','ဒီဈေးဆိုရင် နည်းနည်းအားစိုက်ရင် ဝယ်လို့မရတာတော့ မဟုတ်ဘူး။'],['「どうしてもと頼まれれば引き受けないものでもありませんが…」','“ဘယ်လိုမှလို့ တောင်းဆိုရင် လက်ခံမပေးနိုင်တာတော့ မဟုတ်ပါဘူး…”']] },
+      { n:'49', u:'U04', g:'assertion', p:'～にかたくない（難くない）', mj:'～するのは難しくない、十分～できる（書き言葉）', mm:'~ဖို့ မခက်ဘူး・လွယ်လွယ်ကူကူ ~နိုင်တယ်', c:'名詞 ／ 動詞の辞書形（想像・察する・理解する）', nt:'慣用: 想像にかたくない / 察するにかたくない / 理解するにかたくない (စာရေး)။', ex:[['外国での暮らしがいかに大変かは、想像にかたくない。','နိုင်ငံခြားမှာ နေထိုင်ရတာ ဘယ်လောက်ခက်ခဲလဲ စိတ်ကူးကြည့်ဖို့ မခက်ဘူး။'],['長年の努力が実った彼の喜びようは察するにかたくない。','နှစ်ပေါင်းများစွာ ကြိုးစားမှု အကျိုးပေးခဲ့တဲ့ သူ့ဝမ်းသာပုံကို ခန့်မှန်းဖို့ မခက်ဘူး။']] },
+      { n:'94', u:'U08', g:'assertion', p:'～に～ない', mj:'～たくても～できない', mm:'~ချင်ပေမဲ့ ~လို့မရဘူး', c:'動詞辞書形＋に＋同じ動詞の可能形否定', nt:'泣くに泣けない / 聞くに聞けない / 言うに言えない / 笑うに笑えない (အခြေအနေကြောင့် မလုပ်နိုင်)။', ex:[['買ったばかりのケータイをなくすなんて、泣くに泣けない。','ဝယ်ပြီးစ ဖုန်းပျောက်တယ်ဆိုတာ ငိုချင်လည်း မငိုနိုင်ဘူး။'],['「私が離婚したのには、言うに言えない事情があるんです」','“ကျွန်တော် ကွာရှင်းခဲ့တာမှာ ပြောချင်လည်း မပြောနိုင်တဲ့ အကြောင်းတွေ ရှိပါတယ်။”']] },
+      { n:'120-IV', u:'U09', g:'assertion', p:'～は否めない（いなめない）', mj:'否定できない', mm:'~ဆိုတာကို ငြင်းပယ်၍ မရဘူး', c:'名詞（または 普通体＋ことは）', nt:'မကောင်းတာ/အားနည်းချက်တစ်ခု ရှိနေသော်လည်း အမှန်တရားကို ငြင်းမရကြောင်း ဝန်ခံရာတွင် သုံးသည်။', ex:[['彼は性格は良くないかもしれないが、有能であることは否めない。','သူက စိတ်ထားမကောင်းနိုင်ပေမယ့် အရည်အချင်းရှိတာကိုတော့ ငြင်းလို့မရဘူး။'],['現在の採用方法に限界があることは否めません。','လက်ရှိ ဝန်ထမ်းခန့်အပ်ပုံမှာ ကန့်သတ်ချက်ရှိတာကို ငြင်းလို့မရပါဘူး။']] },
+      { n:'120-V', u:'U09', g:'assertion', p:'～べくもない', mj:'～することはできない、無理だ', mm:'~လုပ်လို့ မရဘူး・မဖြစ်နိုင်ဘူး', c:'動詞の辞書形（疑う・望む・知る）', nt:'အခြေအနေအရ လုံးဝမဖြစ်နိုင်ကြောင်း စာရေးဆန်စွာ ငြင်းဆိုသည်။', ex:[['ボクサーとしての才能は疑うべくもない。','လက်ဝှေ့သမားအနေနဲ့ ပါရမီကိုတော့ သံသယဖြစ်လို့ မရဘူး။'],['貧しい家庭に生まれた私には、大学進学など望むべくもなかった。','ဆင်းရဲတဲ့မိသားစုမှာ မွေးလာတဲ့ ကျွန်တော် တက္ကသိုလ်တက်ဖို့ မျှော်လင့်ဖို့တောင် မဖြစ်နိုင်ခဲ့ဘူး။']] },
+      { n:'120-VI', u:'U09', g:'assertion', p:'～ではあるまいか', mj:'～ではないだろうか、～ではなかろうか', mm:'~မဟုတ်ဘူးလား・~မဟုတ်ပေဘူးလား', c:'名詞 ／ 普通体＋のではあるまいか', nt:'「～ではないだろうか」၏ စာရေးဆန်သော ပုံစံ။ ကိုယ့်ထင်မြင်ချက် သို့မဟုတ် စိုးရိမ်မှုကို ဖော်ပြသည်။', ex:[['政治家はもっと若者の声にも耳を傾けるべきではあるまいか。','နိုင်ငံရေးသမားတွေ လူငယ်တွေရဲ့အသံကို ပိုနားထောင်သင့်တာ မဟုတ်ဘူးလား။'],['夫が帰って来ない。もしかして、遭難したのではあるまいか。','ခင်ပွန်းပြန်မလာဘူး။ တစ်ခါတလေ လမ်းမှားအန္တရာယ်ကြုံတာ မဟုတ်ဘူးလား။']] },
+      { n:'120-VII', u:'U09', g:'assertion', p:'～でなくてなんだろう', mj:'まさに～だ（強調・主観的）', mm:'တကယ်ပဲ ~ဖြစ်တယ် (~မဟုတ်ရင် ဘာဖြစ်မလဲ)', c:'名詞', nt:'မေးခွန်းပုံစံဖြင့် ကိုယ်ပိုင်အမြင်ကို ပြင်းပြင်းထန်ထန် အခိုင်အမာ ပြောဆိုသည်။', ex:[['子どものために肝臓の一部をあげる。これが愛でなくてなんだろう。','ကလေးအတွက် အသည်းတစ်စိတ်တစ်ပိုင်း ပေးလှူတယ်။ ဒါက မေတ္တာမဟုတ်ရင် ဘာဖြစ်မလဲ။'],['困っているのを見て笑っている。これがいじめでなくてなんだろう。','ဒုက္ခရောက်နေတာကို ကြည့်ရယ်နေတယ်။ ဒါက အနိုင်ကျင့်တာ မဟုတ်ရင် ဘာဖြစ်မလဲ။']] },
+      { n:'120-VIII', u:'U09', g:'assertion', p:'～以外のなにものでもない', mj:'まさに～だ（強い主張）', mm:'~ကလွဲပြီး ဘာမှမဟုတ်ဘူး (တကယ်ပဲ ~ဖြစ်တယ်)', c:'名詞', nt:'「でなくてなんだろう」နှင့် တူပြီး ဝေဖန်/ပြင်းထန်စွာ သတ်မှတ်ပြောဆိုရာတွင် အသုံးများသည်။', ex:[['林の中に粗大ごみを捨てるのは、環境破壊以外のなにものでもない。','သစ်တောထဲ အမှိုက်ကြီးတွေ ပစ်တာ ပတ်ဝန်းကျင်ပျက်စီးစေတာကလွဲပြီး ဘာမှမဟုတ်ဘူး။'],['これはセクハラ以外のなにものでもないと思う。','ဒါက လိင်ပိုင်းဆိုင်ရာ နှောင့်ယှက်မှုကလွဲပြီး ဘာမှမဟုတ်ဘူးလို့ ထင်တယ်။']] },
+      { n:'120-X', u:'U09', g:'assertion', p:'～と言っても過言ではない', mj:'～と言っても言い過ぎではない', mm:'~လို့ ပြောလည်း လွန်လွန်ကဲကဲ မဟုတ်ဘူး', c:'普通体（※名・ナ形現在の「だ」省略可）', nt:'ချဲ့ကားပြောခြင်းမဟုတ်ဘဲ ထိုသို့ပြောရလောက်အောင် မှန်ကန်ကြောင်း အလေးပေးသည်။', ex:[['看護師という仕事は、私にとって天職だと言っても過言ではない。','သူနာပြုအလုပ်က ကျွန်တော့်အတွက် အသင့်တော်ဆုံးအလုပ်လို့ ပြောလည်း မလွန်ပါဘူး။'],['彼は100年に一人の天才と言っても過言ではないだろう。','သူက နှစ်တစ်ရာမှာ တစ်ယောက်ပေါ်တဲ့ ပါရမီရှင်လို့ ပြောလည်း မလွန်ဘူးပေါ့။']] }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY_MASTERED = 'n1_grammar_mastered_v1';
+    const STORAGE_KEY_THEME = 'n1_grammar_theme_v1';
+
+    const state = {
+      mode: 'group',          // 'group' | 'single'
+      selectedGroup: 'all',   // 'all' | group.id
+      selectedUnit: 'all',    // 'all' | 'U01'..'U09'
+      statusFilter: 'all',    // 'all' | 'mastered' | 'unmastered'
+      searchQuery: '',
+      showExamples: true,
+      quizMode: false,
+      quizRevealed: false,
+      singleIndex: 0,
+      mastered: new Set()
+    };
+
+    // Load persisted state safely
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '[]');
+      if (Array.isArray(saved)) saved.forEach(id => state.mastered.add(id));
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) { /* ignore storage errors */ }
+
+    function saveMastered() {
+      try { localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify([...state.mastered])); } catch (e) {}
+    }
+
+    // Lookup maps
+    const GROUP_MAP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+
+    // =========================================================================
+    // FILTERING
+    // =========================================================================
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return GRAMMAR_DATA.filter(item => {
+        if (state.selectedGroup !== 'all' && item.g !== state.selectedGroup) return false;
+        if (state.selectedUnit !== 'all' && item.u !== state.selectedUnit) return false;
+        const isM = state.mastered.has(item.n);
+        if (state.statusFilter === 'mastered' && !isM) return false;
+        if (state.statusFilter === 'unmastered' && isM) return false;
+        if (q) {
+          const grp = GROUP_MAP[item.g];
+          const blob = [
+            item.n, item.u, item.p, item.mj, item.mm, item.c, item.nt,
+            grp.jp, grp.mm,
+            ...item.ex.flat()
+          ].join(' ').toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // HTML ESCAPING HELPER
+    // =========================================================================
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // RENDER: GROUP FILTER PILLS
+    // =========================================================================
+    function renderGroupPills() {
+      const container = document.getElementById('groupPills');
+      const allActive = state.selectedGroup === 'all';
+      let html = `
+        <button data-group="all" class="group-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
+          allActive
+            ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+        }">
+          အားလုံး (${GRAMMAR_DATA.length})
+        </button>
+      `;
+
+      for (const g of GROUPS) {
+        const count = GRAMMAR_DATA.filter(x => x.g === g.id).length;
+        const theme = COLOR_STYLES[g.color];
+        const active = state.selectedGroup === g.id;
+        html += `
+          <button data-group="${g.id}" class="group-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${active ? theme.pillActive : theme.pillIdle}">
+            <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-white' : theme.dot}"></span>
+            <span>${esc(g.mm)}</span>
+            <span class="opacity-75 text-[10px]">(${count})</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+
+      container.querySelectorAll('.group-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedGroup = btn.dataset.group;
+          state.singleIndex = 0;
+          state.quizRevealed = false;
+          render();
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDER: COMPACT CARD (GROUP VIEW)
+    // =========================================================================
+    function createCompactCardHTML(item) {
+      const grp = GROUP_MAP[item.g];
+      const theme = COLOR_STYLES[grp.color];
+      const isMastered = state.mastered.has(item.n);
+
+      const examplesHTML = state.showExamples ? `
+        <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+          ${item.ex.map(([jp, mm]) => `
+            <div class="text-xs leading-relaxed">
+              <div class="font-jp text-slate-800 dark:text-slate-100">• ${esc(jp)}</div>
+              <div class="font-mm text-slate-500 dark:text-slate-400 pl-2.5 text-[11px]">${esc(mm)}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 border-t-4 ${theme.accent} shadow-sm hover:shadow-md transition-all p-3.5 flex flex-col justify-between ${isMastered ? 'ring-1 ring-emerald-400/50 dark:ring-emerald-600/40' : ''}">
+          <div>
+            <!-- Top meta row -->
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${theme.badge}">#${esc(item.n)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(item.u)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button data-focus="${esc(item.n)}" class="btn-focus text-[11px] px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 hover:text-indigo-700 dark:hover:bg-indigo-900/50 transition-colors" title="တစ်ခုချင်းကြည့်ရန်">
+                  🔍
+                </button>
+                <button data-master="${esc(item.n)}" class="btn-master text-[11px] font-semibold px-2 py-0.5 rounded-lg border transition-colors ${
+                  isMastered
+                    ? 'bg-emerald-500 text-white border-emerald-500'
+                    : 'bg-white dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:text-emerald-600'
+                }" title="မှတ်မိပြီးအဖြစ်မှတ်ရန်">
+                  ${isMastered ? '✓ မှတ်မိ' : '✓'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Grammar Pattern -->
+            <h3 class="text-base font-bold font-jp text-slate-900 dark:text-white leading-snug">
+              ${esc(item.p)}
+            </h3>
+
+            <!-- Meanings -->
+            <p class="mt-1 text-xs sm:text-[13px] font-semibold font-mm text-slate-800 dark:text-slate-100 leading-snug">
+              ${esc(item.mm)}
+            </p>
+            <p class="text-[11px] font-jp text-slate-500 dark:text-slate-400 mt-0.5">
+              ${esc(item.mj)}
+            </p>
+
+            <!-- Connection & Quick Nuance Note -->
+            <div class="mt-2 flex flex-wrap gap-1.5 items-start">
+              <span class="inline-block text-[11px] font-jp px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                <strong class="text-slate-500 dark:text-slate-400">接続:</strong> ${esc(item.c)}
+              </span>
+            </div>
+            <p class="mt-1.5 text-[11px] font-mm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-xl leading-relaxed">
+              💡 ${esc(item.nt)}
+            </p>
+
+            ${examplesHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER: GROUPED VIEW
+    // =========================================================================
+    function renderGroupView(items) {
+      const container = document.getElementById('groupViewContainer');
+      const grouped = new Map();
+      for (const g of GROUPS) grouped.set(g.id, []);
+      for (const item of items) grouped.get(item.g).push(item);
+
+      let html = '';
+      for (const g of GROUPS) {
+        const list = grouped.get(g.id);
+        if (!list.length) continue;
+        const theme = COLOR_STYLES[g.color];
+        html += `
+          <div class="space-y-3">
+            <!-- Group Banner Header -->
+            <div class="rounded-2xl ${theme.headerBg} p-3 sm:p-4 bg-white/70 dark:bg-slate-900/70 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-sm sm:text-base font-bold font-mm text-slate-900 dark:text-white">${esc(g.mm)}</h2>
+                    <span class="text-xs font-jp font-semibold px-2 py-0.5 rounded-full ${theme.badge}">${esc(g.jp)}</span>
+                  </div>
+                  <p class="mt-1 text-xs font-mm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <span class="font-semibold">ကွဲပြားချက်:</span> ${esc(g.tip)}
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+                    ${list.length} ခု
+                  </span>
+                  <button data-study-group="${g.id}" class="btn-study-group text-xs font-semibold px-3 py-1 rounded-xl ${theme.pillActive} hover:opacity-90 transition-opacity shadow-sm">
+                    တစ်ခုချင်းလေ့လာ →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${list.map(createCompactCardHTML).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      // Bind card events
+      container.querySelectorAll('.btn-master').forEach(btn => {
+        btn.addEventListener('click', () => toggleMastered(btn.dataset.master));
+      });
+      container.querySelectorAll('.btn-focus').forEach(btn => {
+        btn.addEventListener('click', () => openInSingleView(btn.dataset.focus));
+      });
+      container.querySelectorAll('.btn-study-group').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedGroup = btn.dataset.studyGroup;
+          state.mode = 'single';
+          state.singleIndex = 0;
+          state.quizRevealed = false;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDER: STEP-BY-STEP SINGLE CARD VIEW
+    // =========================================================================
+    function renderSingleView(items) {
+      if (!items.length) return;
+      if (state.singleIndex >= items.length) state.singleIndex = 0;
+      if (state.singleIndex < 0) state.singleIndex = items.length - 1;
+
+      const item = items[state.singleIndex];
+      const grp = GROUP_MAP[item.g];
+      const theme = COLOR_STYLES[grp.color];
+      const isMastered = state.mastered.has(item.n);
+      const hideAnswer = state.quizMode && !state.quizRevealed;
+
+      document.getElementById('singleCounter').textContent = `${state.singleIndex + 1} / ${items.length}`;
+      document.getElementById('singleProgressBar').style.width = `${((state.singleIndex + 1) / items.length) * 100}%`;
+
+      const quizBtn = document.getElementById('btnQuizToggle');
+      quizBtn.className = state.quizMode
+        ? 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-600 text-white shadow-sm transition-colors'
+        : 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+
+      const slot = document.getElementById('singleCardSlot');
+      slot.innerHTML = `
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-8 ${theme.accent} shadow-lg p-5 sm:p-7">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${theme.badge}">#${esc(item.n)}</span>
+              <span class="text-xs font-semibold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(item.u)}</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${theme.pillIdle} border">${esc(grp.mm)}</span>
+            </div>
+            <button id="btnSingleMaster" class="text-xs font-semibold px-3 py-1.5 rounded-xl border transition-all ${
+              isMastered
+                ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+            }">
+              ${isMastered ? '✓ မှတ်မိပြီး' : '✓ မှတ်မိပြီဟုမှတ်ရန်'}
+            </button>
+          </div>
+
+          <!-- Pattern -->
+          <div class="py-3 text-center sm:text-left">
+            <h2 class="text-2xl sm:text-3xl font-bold font-jp text-slate-900 dark:text-white tracking-tight">
+              ${esc(item.p)}
+            </h2>
+            <div class="mt-2 inline-block text-xs sm:text-sm font-jp px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <strong class="text-slate-500 dark:text-slate-400">接続:</strong> ${esc(item.c)}
+            </div>
+          </div>
+
+          <!-- Answer Area (Hidden in Quiz mode until revealed) -->
+          ${hideAnswer ? `
+            <div class="mt-4 py-8 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700">
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">အဓိပ္ပါယ်နှင့် ဥပမာဝါကျကို ဖုံးထားပါသည်</p>
+              <button id="btnRevealAnswer" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition-all">
+                👁️ အဖြေကြည့်ရန် (Reveal)
+              </button>
+            </div>
+          ` : `
+            <div class="mt-4 space-y-4">
+              <div class="p-4 rounded-2xl ${theme.headerBg} bg-slate-50/70 dark:bg-slate-800/40">
+                <div class="text-base sm:text-lg font-bold font-mm text-slate-900 dark:text-white">${esc(item.mm)}</div>
+                <div class="text-xs sm:text-sm font-jp text-slate-600 dark:text-slate-300 mt-1">${esc(item.mj)}</div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs sm:text-sm font-mm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <strong>💡 မှတ်ချက် / ကွဲပြားချက်:</strong> ${esc(item.nt)}
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">ဥပမာဝါကျများ (Examples)</div>
+                ${item.ex.map(([jp, mm], idx) => `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                    <div class="text-sm sm:text-base font-jp font-medium text-slate-900 dark:text-white leading-relaxed">${idx + 1}. ${esc(jp)}</div>
+                    <div class="text-xs sm:text-sm font-mm text-slate-600 dark:text-slate-300 mt-1">${esc(mm)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('btnSingleMaster').addEventListener('click', () => toggleMastered(item.n));
+      const revealBtn = document.getElementById('btnRevealAnswer');
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          state.quizRevealed = true;
+          renderSingleView(items);
+        });
+      }
+
+      // Render same-group siblings for quick comparison
+      const siblings = GRAMMAR_DATA.filter(x => x.g === item.g);
+      const siblingBar = document.getElementById('siblingBar');
+      siblingBar.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">
+            📌 တူရာအုပ်စု (${esc(grp.mm)}) မှ သဒ္ဒါများ (${siblings.length})
+          </span>
+        </div>
+        <p class="text-[11px] font-mm text-slate-500 dark:text-slate-400 mb-2.5">${esc(grp.tip)}</p>
+        <div class="flex flex-wrap gap-1.5">
+          ${siblings.map(s => {
+            const isCurrent = s.n === item.n;
+            return `
+              <button data-jump="${esc(s.n)}" class="btn-jump text-xs font-jp px-2.5 py-1 rounded-xl border transition-all ${
+                isCurrent ? theme.pillActive : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+              }">
+                #${esc(s.n)} ${esc(s.p.split('／')[0])}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      siblingBar.querySelectorAll('.btn-jump').forEach(btn => {
+        btn.addEventListener('click', () => openInSingleView(btn.dataset.jump));
+      });
+    }
+
+    // =========================================================================
+    // ACTIONS
+    // =========================================================================
+    function toggleMastered(num) {
+      if (state.mastered.has(num)) state.mastered.delete(num);
+      else state.mastered.add(num);
+      saveMastered();
+      render();
+    }
+
+    function openInSingleView(num) {
+      state.mode = 'single';
+      state.quizRevealed = false;
+      let items = getFilteredItems();
+      let idx = items.findIndex(x => x.n === num);
+      if (idx === -1) {
+        // If hidden by current filter, reset filters so user can view it
+        state.selectedGroup = 'all';
+        state.selectedUnit = 'all';
+        state.statusFilter = 'all';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('unitFilter').value = 'all';
+        document.getElementById('statusFilter').value = 'all';
+        items = getFilteredItems();
+        idx = items.findIndex(x => x.n === num);
+      }
+      state.singleIndex = Math.max(0, idx);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSingle(delta) {
+      const items = getFilteredItems();
+      if (!items.length) return;
+      state.singleIndex = (state.singleIndex + delta + items.length) % items.length;
+      state.quizRevealed = false;
+      renderSingleView(items);
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      renderGroupPills();
+
+      const items = getFilteredItems();
+      document.getElementById('totalCountBadge').textContent = GRAMMAR_DATA.length;
+      document.getElementById('masteredTotal').textContent = GRAMMAR_DATA.length;
+      document.getElementById('masteredCount').textContent = state.mastered.size;
+      document.getElementById('showingCount').textContent = items.length;
+
+      // Active filter indicator
+      const hasFilter = state.selectedGroup !== 'all' || state.selectedUnit !== 'all' || state.statusFilter !== 'all' || state.searchQuery.trim() !== '';
+      document.getElementById('btnResetFilters').classList.toggle('hidden', !hasFilter);
+      document.getElementById('btnClearSearch').classList.toggle('hidden', state.searchQuery.trim() === '');
+
+      const activeLabel = document.getElementById('activeFilterLabel');
+      activeLabel.textContent = state.selectedGroup !== 'all' ? `• ${GROUP_MAP[state.selectedGroup].mm}` : '';
+
+      // Mode buttons styling
+      const btnGroup = document.getElementById('btnModeGroup');
+      const btnSingle = document.getElementById('btnModeSingle');
+      const activeCls = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm';
+      const idleCls = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      btnGroup.className = state.mode === 'group' ? activeCls : idleCls;
+      btnSingle.className = state.mode === 'single' ? activeCls : idleCls;
+
+      // Compact toggle UI
+      document.getElementById('compactDot').className = state.showExamples ? 'w-2 h-2 rounded-full bg-indigo-500' : 'w-2 h-2 rounded-full bg-slate-400';
+      document.getElementById('compactLabel').textContent = state.showExamples ? 'ဥပမာပြ' : 'ကျစ်လစ်';
+
+      // Show/hide sections
+      const groupEl = document.getElementById('groupViewContainer');
+      const singleEl = document.getElementById('singleViewContainer');
+      const emptyEl = document.getElementById('emptyState');
+
+      if (!items.length) {
+        groupEl.classList.add('hidden');
+        singleEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      if (state.mode === 'group') {
+        groupEl.classList.remove('hidden');
+        singleEl.classList.add('hidden');
+        renderGroupView(items);
+      } else {
+        groupEl.classList.add('hidden');
+        singleEl.classList.remove('hidden');
+        renderSingleView(items);
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('btnModeGroup').addEventListener('click', () => { state.mode = 'group'; render(); });
+    document.getElementById('btnModeSingle').addEventListener('click', () => { state.mode = 'single'; state.quizRevealed = false; render(); });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('btnClearSearch').addEventListener('click', () => {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('unitFilter').addEventListener('change', e => {
+      state.selectedUnit = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', e => {
+      state.statusFilter = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('btnCompactToggle').addEventListener('click', () => {
+      state.showExamples = !state.showExamples;
+      render();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      state.selectedGroup = 'all';
+      state.selectedUnit = 'all';
+      state.statusFilter = 'all';
+      state.searchQuery = '';
+      state.singleIndex = 0;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('unitFilter').value = 'all';
+      document.getElementById('statusFilter').value = 'all';
+      render();
+    });
+
+    document.getElementById('btnQuizToggle').addEventListener('click', () => {
+      state.quizMode = !state.quizMode;
+      state.quizRevealed = false;
+      renderSingleView(getFilteredItems());
+    });
+
+    document.getElementById('btnPrevCard').addEventListener('click', () => stepSingle(-1));
+    document.getElementById('btnNextCard').addEventListener('click', () => stepSingle(1));
+    document.getElementById('btnShuffleCard').addEventListener('click', () => {
+      const items = getFilteredItems();
+      if (items.length > 1) {
+        let next = state.singleIndex;
+        while (next === state.singleIndex) next = Math.floor(Math.random() * items.length);
+        state.singleIndex = next;
+        state.quizRevealed = false;
+        renderSingleView(items);
+      }
+    });
+
+    // Keyboard navigation for Single Card mode
+    document.addEventListener('keydown', e => {
+      if (state.mode !== 'single') return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') stepSingle(1);
+      else if (e.key === 'ArrowLeft') stepSingle(-1);
+      else if (e.key === ' ' && state.quizMode && !state.quizRevealed) {
+        e.preventDefault();
+        state.quizRevealed = true;
+        renderSingleView(getFilteredItems());
+      }
+    });
+
+    // Touch swipe support for mobile Single Card mode
+    let touchStartX = 0;
+    const cardSlot = document.getElementById('singleCardSlot');
+    cardSlot.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    cardSlot.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) stepSingle(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
